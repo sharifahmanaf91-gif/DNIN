@@ -1,0 +1,424 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pain Management Simulation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bright 2.5D surgical ward game (pain management) for Diploma in Nursing students
+   IDEA a student nurse walks a surgical ward and completes the acute pain care plan as missions
+   PICTURE the ward itself, drawn on canvas: bed, patient, trolleys, sink, fan, nurses' counter
+   COLOUR ward mint floor, deep hospital navy panels, gold for stars and the action button, red for fever
+   TYPE Baloo 2 for game headings + Nunito for text
+   LAYOUT laptop: HUD across the top, mission left, mini map + vitals right, joystick and action button at the bottom; phone: panels stack at the top, controls at the bottom */
+:root{color-scheme:light;--navy:#13385e;--navy-d:#0b2440;--navy-l:#1d4e80;--gold:#ffb703;--gold-d:#c98a00;--hot:#e63946;--ok:#1f9d82;--ink:#10243a;--muted:#4b6178;--bg:#cfe1de;--line:#c9d6e2}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{background:var(--navy);color:#fff;border:2px solid var(--navy-d);border-radius:14px;box-shadow:0 3px 0 var(--navy-d)}
+#top{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#top .panel,#top button{pointer-events:auto}
+#hud{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+#who{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px}
+#who svg{width:42px;height:42px;flex:none}
+#who b{font:800 16px/1.1 'Baloo 2',Nunito,sans-serif;display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who small{font-size:12px;opacity:.9;white-space:nowrap}
+.bar{height:6px;background:var(--navy-d);border-radius:3px;overflow:hidden;width:130px;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+#stars{display:flex;align-items:center;gap:6px;padding:0 14px;font:800 18px 'Baloo 2',Nunito,sans-serif;color:var(--gold);white-space:nowrap}
+#btns{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tb{background:#fff;color:var(--navy);border:2px solid var(--navy-d);border-radius:12px;box-shadow:0 3px 0 var(--navy-d);font:800 13px Nunito,sans-serif;padding:6px 12px;min-height:44px;cursor:pointer}
+.tb:hover{background:#eaf4ff}
+a.tb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.tb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy-d)}
+#row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#mission{width:290px;padding:10px 14px}
+#mission .lbl,#side .lbl{font-size:12px;opacity:.85}
+#mtitle{font:800 18px/1.2 'Baloo 2',Nunito,sans-serif;margin:2px 0 4px}
+#mhint{font-size:14px}
+#inv{margin-top:8px;display:inline-block;background:var(--navy-d);border-radius:10px;padding:4px 10px;font-size:13px}
+#inv b{color:var(--gold)}
+#side{width:250px;display:flex;flex-direction:column;gap:8px}
+#side .panel{padding:8px 10px}
+#mm{display:block;width:100%;height:140px;border-radius:8px;margin-top:4px}
+#vit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px;text-align:center}
+#vit div{background:var(--navy-d);border-radius:8px;padding:4px 2px}
+#vit span{display:block;font-size:11px;opacity:.85}
+#vit b{font:800 15px 'Baloo 2',Nunito,sans-serif;white-space:nowrap}
+#skin{font-size:13px;margin-top:6px}
+#joy{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(19,56,94,.35);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;border:3px solid var(--navy-l);box-shadow:0 3px 0 var(--navy-d)}
+#act{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:104px;height:104px;border-radius:50%;border:4px solid var(--gold-d);background:radial-gradient(circle at 40% 35%,#ffd970,#f0a800);color:var(--navy-d);font:800 14px 'Baloo 2',Nunito,sans-serif;box-shadow:0 4px 0 #8a5d00;cursor:pointer;opacity:.55}
+#act.ready{opacity:1;animation:pulse 1.2s ease-in-out infinite}
+#act:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5d00}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);max-width:min(520px,calc(100% - 32px));background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:10px 16px;font-weight:700;text-align:center;box-shadow:0 3px 0 var(--navy-d)}
+.ov{position:fixed;inset:0;background:rgba(8,24,40,.55);display:grid;place-items:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+.sheet{background:#fff;color:var(--ink);border:3px solid var(--navy);box-shadow:0 6px 0 var(--navy);border-radius:20px;width:100%;max-width:640px;max-height:100%;overflow:auto;padding:20px 22px}
+.sheet h1,.sheet h2{font:800 30px/1.1 'Baloo 2',Nunito,sans-serif;margin:4px 0 8px;color:var(--navy)}
+.sheet h2{font-size:24px}
+.sheet p{margin:6px 0 10px;font-size:16px}
+.tag{display:inline-block;background:#e4f1ff;color:var(--navy);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.tag.col{background:#fff1d6;color:#7a4f00}
+.case{background:#f3f8fb;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15px}
+.case b{color:var(--navy)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#f5f9fc;color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--navy-l);background:#eaf4ff}
+.opt.ok{background:#d8f3ec;border-color:var(--ok)}
+.opt.bad{background:#fde2e4;border-color:var(--hot);opacity:.85}
+.fb{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
+.fb.bad{background:#fde2e4;border:2px solid #f3b3b9}
+.fb.ok{background:#eefaf6;border:2px solid #a9dfcf}
+.fb b{display:block;margin-bottom:2px}
+.go{display:inline-block;margin-top:12px;background:var(--gold);color:var(--navy-d);border:2px solid var(--gold-d);box-shadow:0 3px 0 #8a5d00;border-radius:12px;padding:10px 18px;font:800 16px 'Baloo 2',Nunito,sans-serif;cursor:pointer;min-height:44px}
+.go.alt{background:#fff;border-color:var(--navy);box-shadow:0 3px 0 var(--navy)}
+label{display:block;font-weight:800;margin-top:12px}
+input{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin-top:4px}
+ul{margin:6px 0;padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--navy)}
+td.n{white-space:nowrap;font-weight:800}
+.big{font:800 40px/1 'Baloo 2',Nunito,sans-serif;color:var(--gold-d)}
+@media(max-width:700px){
+#row{flex-direction:column;align-items:stretch}
+#mission,#side{width:auto}
+#mission{padding:8px 12px}
+#mtitle{font-size:16px}
+#mhint{font-size:13px}
+#mmBox{display:none!important}
+#btns{margin-left:0;width:100%}
+#btns .tb{flex:1;min-height:38px;padding:4px 6px;font-size:12px}
+#who b{max-width:110px}
+.bar{width:100px}
+#joy{width:112px;height:112px}
+#act{width:92px;height:92px;font-size:13px}
+#vit div{padding:2px}
+#vit b{font-size:14px}
+#skin{font-size:12px;margin-top:4px}
+#side .panel{padding:6px 10px}
+#inv{margin-top:4px;padding:2px 8px;font-size:12px}
+.sheet{padding:16px}
+.sheet h1{font-size:26px}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l)': ';font-weight:800;color:var(--navy)}}
+@media(prefers-reduced-motion:reduce){#act.ready{animation:none}}
+</style>
+
+<canvas id="cv" aria-label="2.5D surgical ward"></canvas>
+
+<div id="top">
+  <div id="hud">
+    <div id="who" class="panel">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#fff"/><circle cx="21" cy="24" r="11" fill="#e9b98f"/><path d="M9 22a12 12 0 0 1 24 0c-3-4-7-6-12-6s-9 2-12 6z" fill="#13385e"/><rect x="13" y="8" width="16" height="7" rx="3" fill="#fff" stroke="#1f9d82" stroke-width="2"/><circle cx="17" cy="24" r="1.6" fill="#2b2118"/><circle cx="25" cy="24" r="1.6" fill="#2b2118"/><path d="M17 29q4 3 8 0" stroke="#7a3b2e" stroke-width="1.6" fill="none"/></svg>
+      <div><b id="pname">Student</b><small>Tasks <span id="pc">0/8</span></small><div class="bar"><i id="pbar"></i></div></div>
+    </div>
+    <div id="stars" class="panel" aria-label="Stars">★ <span id="sc">0</span></div>
+    <div id="btns">
+      <a class="tb" href="index.html">Menu</a>
+      <button class="tb" id="bGuide">Guide</button>
+      <button class="tb" id="bAch">Progress</button>
+      <button class="tb" id="bAudio">Audio: On</button>
+      <button class="tb" id="bReset">Restart</button>
+    </div>
+  </div>
+  <div id="row">
+    <div id="mission" class="panel">
+      <div class="lbl">Current task</div>
+      <div id="mtitle">Start shift</div>
+      <div id="mhint">Enter your name to begin.</div>
+      <div id="inv">Holding: <b id="invv">nothing</b></div>
+    </div>
+    <div id="side">
+      <div class="panel" id="mmBox"><div class="lbl">Mini map · Surgical Ward 2</div><canvas id="mm"></canvas></div>
+      <div class="panel">
+        <div class="lbl">Mrs Siti, 45 years · Bed 3</div>
+        <div id="vit">
+          <div><span>Pain</span><b id="vT">?</b></div>
+          <div><span>Pulse</span><b id="vP">?</b></div>
+          <div><span>RR</span><b id="vR">?</b></div>
+          <div><span>BP</span><b id="vB">?</b></div>
+          <div><span>SpO₂</span><b id="vO">?</b></div>
+        </div>
+        <div id="skin">Grimacing, guarding abdomen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="joy" aria-label="Joystick"><div id="knob"></div></div>
+<button id="act" aria-label="Interact">INTERACT</button>
+<div id="toast" hidden></div>
+
+<div class="ov" id="start">
+  <div class="sheet">
+    <span class="tag">Diploma in Nursing · Clinical Simulation</span>
+    <h1>Pain Management Simulation</h1>
+    <div class="case">
+      <b>Case:</b> Mrs Siti, 45 years old, is on <b>post-operative day 1</b> after an open appendicectomy in Surgical Ward 2 (Bed 3). She complains of severe pain at the incision site.<br>
+      <b>Nursing diagnosis (NANDA-I):</b> Acute pain related to physical injury agent (surgical incision).<br>
+      <b>Expected outcome:</b> Pain score reduced to ≤3/10 within 30–60 minutes of intervention; patient able to rest, deep breathe and mobilise.
+    </div>
+    <p>You are the nurse on duty. Follow the yellow arrow to each location and press <b>INTERACT</b>. Answer correctly on the first attempt to earn a ★.</p>
+    <form id="sform">
+      <label for="nameIn">Student name</label>
+      <input id="nameIn" maxlength="24" placeholder="e.g. Aisyah" autocomplete="off">
+      <button class="go" type="submit">Start shift</button>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="modal" hidden><div class="sheet" id="msheet"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),cx=cv.getContext('2d'),mm=$('#mm'),mx=mm.getContext('2d');
+const WW=1100,WH=780,FLOOR=112;
+const OBJ=[
+ {id:'bed',name:'Bed 3',x:470,y:290,w:160,h:250,z:34,info:'Mrs Siti is lying very still in bed.'},
+ {id:'monitor',name:'Vital Signs Trolley',x:666,y:300,w:62,h:56,z:96,info:'Thermometer, sphygmomanometer, pulse oximeter and pain scale chart.'},
+ {id:'locker',name:'Bedside Locker',x:666,y:452,w:66,h:60,z:52,info:'Patient\'s phone, headphones and water jug.'},
+ {id:'sink',name:'Sink & Basin',x:170,y:118,w:132,h:58,z:66,info:'Hand wash, alcohol hand rub and clean gloves.'},
+ {id:'ac',name:'Light & Air-con Panel',x:850,y:116,w:100,h:40,z:0,nc:1,info:'Ward lights, curtains and air-conditioner controls.'},
+ {id:'cupboard',name:'Linen Cupboard',x:30,y:330,w:84,h:170,z:120,info:'Pillows, sheets and blankets.'},
+ {id:'meds',name:'Medication Trolley',x:900,y:440,w:122,h:70,z:74,info:'Drug chart, analgesics and controlled drug register.'},
+ {id:'station',name:"Nurses' Station",x:170,y:620,w:290,h:80,z:66,info:'Nursing notes, pain assessment and observation charts.'},
+ {id:'fan',name:'Fan',x:392,y:318,w:36,h:30,z:0,deco:1}
+];
+const O=Object.fromEntries(OBJ.map(o=>[o.id,o]));
+const IND='Independent nursing intervention',COL='Collaborative intervention (as prescribed)';
+const M=[
+ {at:'bed',t:'Pain assessment',type:IND,
+  q:'Mrs Siti is on post-operative day 1 after an open appendicectomy. She is lying still, guarding her abdomen and grimacing. What should you do first?',
+  o:[['Perform a comprehensive pain assessment using PQRST and a 0–10 numerical rating scale (NRS), accepting her self-report',1],['Judge the pain from her facial expression only',0,'Non-verbal cues support, but do not replace, the patient\'s self-report. Pain is what the patient says it is.'],['Wait until her vital signs change before assessing pain',0,'Vital signs may stay normal even in severe pain. Delaying assessment delays relief.']],
+  r:'Pain is subjective, so the patient\'s self-report is the most reliable indicator. PQRST (Provoking factors, Quality, Region/Radiation, Severity, Timing) and the NRS give a baseline for planning analgesia and evaluating its effect. She reports a sharp, constant pain at the incision site, worse on movement and coughing: 8/10.',
+  short:'Assess pain with PQRST and the numerical rating scale (0–10)',done(){S.vit={T:8,P:'?',R:'?',B:'?',O:'?'};toast('Pain score recorded: 8/10 (severe). Sharp, constant incisional pain, worse on movement.')}},
+ {at:'monitor',then:'bed',item:'Vital signs equipment',t:'Vital signs & pain score',type:IND,
+  q:'You measure her vital signs. Which findings commonly accompany acute pain?',
+  o:[['Tachycardia, raised blood pressure, tachypnoea and diaphoresis',1],['Bradycardia, hypotension and slow breathing',0,'These are not typical of acute pain; they may suggest opioid overdose or another problem.'],['No changes, because pain never affects vital signs',0,'Acute pain activates the sympathetic nervous system, which usually changes the vital signs.']],
+  r:'Acute pain triggers the sympathetic "fight or flight" response, raising heart rate, blood pressure and respiratory rate. Pain is documented together with the vital signs (the "fifth vital sign") so trends can be tracked.',
+  deliver:'Vital signs: P 104/min, RR 22/min, BP 142/88 mmHg, SpO₂ 97% on room air, T 37.2 °C. Pain 8/10. Recorded on the observation chart.',
+  short:'Monitor vital signs with pain score as the fifth vital sign',done(){S.vit={T:8,P:104,R:22,B:'142/88',O:97}}},
+ {at:'sink',then:'bed',item:'Clean gloves',t:'Wound inspection',type:IND,
+  q:'The pain is around the incision. Before checking the wound dressing, what should you do?',
+  o:[['Perform hand hygiene, then inspect the dressing for bleeding, swelling, discharge and abdominal distension',1],['Remove the dressing immediately to look at the wound',0,'Unnecessary removal of the dressing exposes the wound to infection. Inspect it first and follow the dressing plan.'],['Skip the wound check because pain is normal after surgery',0,'Increasing or unusual pain may signal a complication such as bleeding, haematoma or infection.']],
+  r:'Hand hygiene prevents surgical site infection. Inspecting the wound identifies complications (bleeding, haematoma, infection, distension) that can cause or worsen pain and need medical review.',
+  deliver:'Dressing dry and intact. No bleeding, swelling or abdominal distension.',
+  short:'Hand hygiene and inspect the surgical wound for complications',done(){}},
+ {at:'meds',then:'bed',item:'IV Tramadol 50 mg',t:'Administer analgesia',type:COL,
+  q:'Doctor\'s order: IV Tramadol 50 mg 8-hourly PRN for moderate to severe pain, and Tab. Paracetamol 1 g 6-hourly. Before giving the tramadol, which is correct?',
+  o:[['Check allergies, the rights of medication administration, time of the last dose, RR and sedation level; give as prescribed and reassess pain 30 minutes later',1],['Give 100 mg because the pain is severe',0,'This exceeds the prescribed dose. A nurse must not change a dose without a doctor\'s order.'],['Withhold analgesia until the pain reaches 10/10',0,'Analgesia works best before pain becomes severe. Delaying it causes unnecessary suffering and slows recovery.']],
+  r:'Tramadol is an opioid analgesic: it acts on μ-opioid receptors and inhibits serotonin and noradrenaline reuptake, reducing pain transmission. Combining it with regular paracetamol (multimodal analgesia) gives better relief with less opioid. Check RR and sedation because opioids can cause respiratory depression; reassess pain 15–30 minutes after an IV dose and watch for nausea and dizziness.',
+  deliver:'IV Tramadol 50 mg given slowly and signed on the drug chart. Reassess pain in 30 minutes.',
+  short:'Administer prescribed analgesia (multimodal) and monitor side effects',done(){S.ps='ease'}},
+ {at:'cupboard',then:'bed',item:'Extra pillows',t:'Positioning & splinting',type:IND,
+  q:'Mrs Siti says moving and coughing make the pain worse. Choose the best position and support:',
+  o:[['Semi-Fowler\'s position with knees slightly flexed; hold a pillow over the incision when coughing or moving',1],['Flat supine with legs straight',0,'This stretches the abdominal muscles and puts tension on the incision.'],['Prone (lying on the abdomen)',0,'This puts direct pressure on the surgical wound.']],
+  r:'Semi-Fowler\'s position with flexed knees relaxes the abdominal muscles and reduces tension on the incision. Splinting with a pillow supports the wound during coughing and movement, so she can deep breathe and cough effectively and prevent chest complications.',
+  deliver:'Mrs Siti repositioned in semi-Fowler\'s position with a pillow for splinting.',
+  short:'Semi-Fowler\'s position with flexed knees; pillow splinting',done(){S.vit.T=6;S.vit.P=98}},
+ {at:'ac',t:'Calm environment',type:IND,
+  q:'The bay is noisy and the lights are bright. Mrs Siti cannot rest. What is the best action?',
+  o:[['Dim the lights, reduce noise, keep the room comfortably cool and cluster nursing care to allow rest',1],['Turn the TV up loudly to distract her',0,'Loud noise is a stressor and can increase pain perception.'],['Wake her hourly to ask her pain score',0,'Unnecessary disturbance prevents rest. Assess pain at planned intervals and after each intervention.']],
+  r:'Environmental stressors such as noise and bright light increase anxiety and pain perception. Rest and sleep restore energy and raise pain tolerance, and clustering care minimises disturbance.',
+  short:'Quiet, dim, comfortable environment; cluster care',done(){S.fan=true;S.vit.T=5;toast('Lights dimmed, curtains drawn and noise reduced.')}},
+ {at:'locker',t:'Relaxation & distraction',type:IND,
+  q:'Mrs Siti is tense and anxious about the pain. Which non-pharmacological measure is appropriate?',
+  o:[['Teach slow deep breathing and offer distraction, such as her favourite music',1],['Tell her to be patient and bear the pain',0,'This dismisses her pain and increases anxiety.'],['Apply a hot water bottle directly over the incision',0,'Direct heat on a fresh surgical wound can increase bleeding and swelling and risks burns.']],
+  r:'Relaxation reduces muscle tension and anxiety, and distraction shifts attention away from pain. According to the gate control theory, these measures help "close the gate" to pain impulses. They complement, but do not replace, prescribed analgesia.',
+  short:'Deep breathing, relaxation and distraction (music)',done(){S.vit.T=4;S.vit.P=90;toast('Mrs Siti practises slow deep breathing while listening to music.')}},
+ {at:'station',t:'Evaluation & documentation',type:IND,
+  q:'30 minutes after the analgesic: pain 3/10, P 86/min, RR 18/min, BP 128/80 mmHg, sedation score 0 (awake and alert). What is the next action?',
+  o:[['Document, continue regular pain assessment, encourage early mobilisation as tolerated, and report uncontrolled pain',1],['Give another dose of tramadol now so the pain reaches 0/10',0,'The next dose is due only after 8 hours, if needed. The aim is tolerable pain that allows function, not always 0/10.'],['Stop pain assessment because the pain is controlled',0,'Pain changes as the analgesic wears off and with movement. Continue regular assessment.']],
+  r:'Re-evaluation shows whether the expected outcome is met (pain ≤3/10, able to rest, deep breathe and mobilise). Documentation ensures continuity of care, and reporting uncontrolled pain allows the doctor to review the analgesic plan.',
+  short:'Re-evaluate, document, mobilise early & report uncontrolled pain',done(){S.vit={T:3,P:86,R:18,B:'128/80',O:98};S.ps='ok'}}
+];
+const FRESH=()=>({name:'Student',started:false,mi:0,stage:0,stars:0,first:true,inv:null,t0:0,secs:0,got:[],px:300,py:700,ps:'pain',vit:null,fan:false,audio:true});
+let S=FRESH();
+let keys={},joy={x:0,y:0},modal=false,near=null,cw=1,ch=1,dpr=1,zoom=1,camX=0,camY=0,t=0,face=1,walk=0,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const IOS={left:0,right:0,up:0,down:0};
+
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);cw=cv.clientWidth||innerWidth;ch=cv.clientHeight||innerHeight;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);zoom=Math.max(.6,Math.min(1.15,Math.min(cw/800,ch/640)));const r=mm.getBoundingClientRect();mm.width=Math.round((r.width||220)*dpr);mm.height=Math.round((r.height||140)*dpr)}
+const ro=new ResizeObserver(resize);ro.observe(cv);resize();
+
+function rr(x,y,w,h,r,fill,stroke,lw){cx.beginPath();cx.roundRect(x,y,w,h,r);if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=lw||2;cx.stroke()}}
+function circ(x,y,r,f){cx.beginPath();cx.arc(x,y,r,0,Math.PI*2);cx.fillStyle=f;cx.fill()}
+function ell(x,y,rx,ry,f){cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,Math.PI*2);cx.fillStyle=f;cx.fill()}
+function box(o,top,front){const {x,y,w,h,z}=o;rr(x+6,y+8,w,h,8,'rgba(19,56,94,.14)');rr(x,y+h-z,w,z,6,front,'rgba(11,36,64,.25)');rr(x,y-z,w,h,6,top,'rgba(11,36,64,.25)')}
+function drop(x,y,s){cx.beginPath();cx.moveTo(x,y-s*1.6);cx.quadraticCurveTo(x+s,y-s*.2,x,y+s*.6);cx.quadraticCurveTo(x-s,y-s*.2,x,y-s*1.6);cx.fillStyle='#5fb7e8';cx.fill()}
+
+const DRAW={
+ bed(o){const {x,y,w,h,z}=o,tp=y-z;
+  rr(x-6,tp-40,w+12,48,8,'#1d4e80');rr(x+8,tp-32,w-16,8,4,'#2f6aa3');
+  box(o,'#f7fafc','#8ea4bb');
+  rr(x+24,tp+10,w-48,38,14,'#fff','#c9d6e2');
+  const shiv=S.ps==='pain'?.7:0,hx=x+w/2+Math.sin(t*55)*shiv,hy=tp+32;
+  const bl={pain:'#b9a6dd',ease:'#c8b9e6',ok:'#bfe3c0'}[S.ps];
+  rr(x+10,tp+60,w-20,h-72,12,bl,'rgba(11,36,64,.2)');
+  cx.fillStyle='rgba(255,255,255,.4)';cx.fillRect(x+10,tp+76,w-20,6);
+  circ(hx,hy-3,19,'#2b2118');circ(hx,hy+3,16,'#e9b98f');
+  if(S.ps!=='ok'){cx.strokeStyle='#2b2118';cx.lineWidth=1.8;cx.beginPath();cx.moveTo(hx-9,hy-6);cx.lineTo(hx-3,hy-3);cx.moveTo(hx+9,hy-6);cx.lineTo(hx+3,hy-3);cx.stroke()}
+  circ(hx-5,hy+1,1.9,'#2b2118');circ(hx+5,hy+1,1.9,'#2b2118');
+  cx.strokeStyle='#7a3b2e';cx.lineWidth=1.8;cx.beginPath();
+  if(S.ps==='ok')cx.arc(hx,hy+7,5,.2,Math.PI-.2);else if(S.ps==='pain')cx.arc(hx,hy+14,5,Math.PI+.4,-.4);else{cx.moveTo(hx-4,hy+10);cx.lineTo(hx+4,hy+10)}cx.stroke();
+  if(S.ps!=='ok'){const px=x+w/2+18,py=tp+118,k=(S.ps==='pain'?1:.6)*(1+.15*Math.sin(t*6));cx.fillStyle=S.ps==='pain'?'#e63946':'#ffb703';cx.beginPath();for(let i=0;i<16;i++){const ang=i*Math.PI/8,rad=(i%2?7:16)*k;cx.lineTo(px+Math.cos(ang)*rad,py+Math.sin(ang)*rad)}cx.closePath();cx.fill();rr(x+w/2-22,tp+112,30,12,3,'#fff','#9fb3c8',1.5)}
+  if(S.ps==='pain'){const n=2;for(let i=0;i<n;i++)drop(hx-22+i*22,hy-16+((t*28+i*9)%14),3.4)}
+ },
+ monitor(o){const {x,y,w,h,z}=o;box(o,'#dfe6ee','#b8c4d1');
+  const sx=x+6,sy=y+h-z+6;rr(sx,sy,w-12,40,5,'#0d1b2a');
+  cx.strokeStyle='#3ee07a';cx.lineWidth=1.6;cx.beginPath();for(let i=0;i<=w-16;i+=2){const p=((i+t*60)%44);const v=p>20&&p<24?-12:p>=24&&p<27?7:0;cx.lineTo(sx+2+i,sy+24+v)}cx.stroke();
+  rr(x+10,y+h-z+52,w-20,6,3,'#8ea4bb')},
+ locker(o){const {x,y,w,h,z}=o;box(o,'#e3d1b8','#c2a985');rr(x+8,y+h-z+10,w-16,z-18,4,null,'rgba(90,60,20,.35)');
+  const jx=x+14,jy=y-z+6;rr(jx,jy-14,20,30,5,'#cfeaf6','#5f9fc7');ell(jx+10,jy-14,10,3,'#a9d7ee');rr(x+42,jy-2,12,16,3,'#fff','#9fb3c8')},
+ sink(o){const {x,y,w,h,z}=o;box(o,'#fff','#d7e3ec');ell(x+w/2,y-z+h/2+2,w*.33,h*.3,'#bfe3f2');rr(x+w/2-4,y-z-6,8,16,3,'#9aa9b8');rr(x+w/2-18,y-z-10,36,6,3,'#9aa9b8');
+  rr(x+12,y-z+8,22,16,4,'#ffd6a5')},
+ ac(o){const {x,w}=o;rr(x-12,24,w+24,50,10,'#fff','#b9c7d3');for(let i=0;i<4;i++){cx.fillStyle='#d5dee7';cx.fillRect(x-2,54+i*4,w+4,2)}
+  circ(x+w-2,34,4,S.fan?'#3ee07a':'#9aa9b8');rr(x+w/2-14,82,28,22,5,'#13385e');
+  if(S.fan){cx.strokeStyle='rgba(95,183,232,.7)';cx.lineWidth=2;for(let i=0;i<3;i++){const yy=80+((t*40+i*12)%36);cx.beginPath();cx.moveTo(x+10+i*30,yy);cx.quadraticCurveTo(x+20+i*30,yy+8,x+10+i*30,yy+16);cx.stroke()}}},
+ cupboard(o){const {x,y,w,h,z}=o;box(o,'#c9925e','#a8743f');const fy=y+h-z;cx.strokeStyle='rgba(60,35,10,.45)';cx.lineWidth=2;cx.beginPath();cx.moveTo(x+w/2,fy+6);cx.lineTo(x+w/2,y+h-6);cx.stroke();
+  rr(x+w/2-10,fy+z/2-8,5,16,2,'#f1d9a8');rr(x+w/2+5,fy+z/2-8,5,16,2,'#f1d9a8');
+  for(let i=0;i<3;i++)rr(x+10,y-z+12+i*44,w-20,30,6,['#d8f3ec','#fff','#cfe0f5'][i],'rgba(60,35,10,.25)')},
+ meds(o){const {x,y,w,h,z}=o;box(o,'#e8eef5','#9fb3c8');for(let i=0;i<3;i++)rr(x+8,y+h-z+8+i*20,w-16,15,4,'#d4dee9','#8ea4bb',1.5);
+  const tp=y-z;rr(x+10,tp+10,w-20,h-20,6,'#fff','#c9d6e2');['#e63946','#ffb703','#1f9d82','#1d4e80'].forEach((c,i)=>{rr(x+18+i*24,tp+18,14,20,4,c);rr(x+20+i*24,tp+14,10,6,2,'#fff','#9aa9b8',1)})},
+ station(o){const {x,y,w,h,z}=o;box(o,'#5b7fa6','#3f6288');const tp=y-z;
+  rr(x+20,tp-30,64,42,5,'#0d1b2a','#2f4b6b');rr(x+26,tp-24,52,28,3,'#1d4e80');rr(x+46,tp+10,12,8,2,'#2f4b6b');
+  for(let i=0;i<3;i++)rr(x+110+i*44,tp+14+i*4,34,44,3,'#fff','#c9d6e2');rr(x+250,tp+16,22,30,4,'#ffb703')},
+ fan(o){const fx=o.x+18,fy=o.y+15;ell(fx,fy+6,18,7,'rgba(19,56,94,.18)');ell(fx,fy,15,6,'#8ea4bb');cx.strokeStyle='#8ea4bb';cx.lineWidth=4;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx,fy-66);cx.stroke();
+  circ(fx,fy-82,22,'rgba(255,255,255,.85)');const a=S.fan?t*18:0.4;for(let i=0;i<3;i++){const b=a+i*2.094;cx.beginPath();cx.ellipse(fx+Math.cos(b)*10,fy-82+Math.sin(b)*10,11,5,b,0,Math.PI*2);cx.fillStyle='#5fb7e8';cx.fill()}
+  circ(fx,fy-82,4,'#13385e');cx.strokeStyle='#9aa9b8';cx.lineWidth=1.5;cx.beginPath();cx.arc(fx,fy-82,22,0,Math.PI*2);cx.stroke()}
+};
+
+function drawPlayer(){const x=S.px,y=S.py,b=Math.abs(Math.sin(walk))*3;
+ ell(x,y,16,6,'rgba(19,56,94,.22)');
+ const l=Math.sin(walk)*4;rr(x-8+l*.3,y-12,6,12,3,'#13385e');rr(x+2-l*.3,y-12,6,12,3,'#13385e');
+ rr(x-13,y-42-b,26,32,10,'#fff','#13385e',2);rr(x-13,y-28-b,26,5,2,'#1f9d82');
+ circ(x,y-52-b,13,'#e9b98f');cx.beginPath();cx.arc(x,y-54-b,14,Math.PI,0);cx.fillStyle='#13385e';cx.fill();
+ rr(x-9,y-70-b,18,8,3,'#fff','#1f9d82',1.5);
+ circ(x-4+face*2,y-51-b,1.8,'#2b2118');circ(x+4+face*2,y-51-b,1.8,'#2b2118');
+ cx.font=`800 ${12/zoom*1.05}px Nunito,sans-serif`;const tw=cx.measureText(S.name).width+12/zoom;
+ rr(x-tw/2,y-92-b,tw,16/zoom+2,6,'#13385e');cx.fillStyle='#ffb703';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(S.name,x,y-92-b+(16/zoom+2)/2)}
+
+function labelY(o){return o.id==='bed'?o.y-o.z-60:o.id==='ac'?14:o.id==='station'?o.y-o.z-44:o.id==='fan'?0:o.y-o.z-14}
+function drawLabel(o,tg){if(o.deco)return;const fs=12/zoom;cx.font=`800 ${fs}px Nunito,sans-serif`;const s=o.name,w=cx.measureText(s).width+fs*1.2,x=o.x+o.w/2,y=labelY(o),hh=fs*1.7;
+ const isN=near&&near.id===o.id;rr(x-w/2,y-hh,w,hh,hh/2,tg?'#ffb703':isN?'#1f9d82':'rgba(255,255,255,.92)',tg?'#c98a00':'rgba(19,56,94,.4)',1.5);
+ cx.fillStyle=tg?'#0b2440':isN?'#fff':'#13385e';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,x,y-hh/2)}
+
+function tgt(){const m=M[S.mi];return m?O[S.stage?m.then:m.at]:null}
+
+function drawRoom(){
+ cx.fillStyle='#e7f1ef';cx.fillRect(0,FLOOR,WW,WH-FLOOR);
+ for(let yy=FLOOR;yy<WH;yy+=55)for(let xx=0;xx<WW;xx+=55)if(((xx+yy)/55|0)%2){cx.fillStyle='#dcebe8';cx.fillRect(xx,yy,55,55)}
+ const g=cx.createLinearGradient(0,0,0,FLOOR);g.addColorStop(0,'#b8d6d1');g.addColorStop(1,'#d3e7e3');cx.fillStyle=g;cx.fillRect(0,-200,WW,FLOOR+200);
+ cx.fillStyle='#8fb8b1';cx.fillRect(0,FLOOR-8,WW,8);
+ for(const wx of[430,610]){rr(wx,18,150,72,6,'#fff');const s=cx.createLinearGradient(0,22,0,86);s.addColorStop(0,'#8ecdf0');s.addColorStop(1,'#d8f0fb');rr(wx+6,24,138,60,4,s);cx.fillStyle='#fff';cx.fillRect(wx+73,24,4,60);ell(wx+40,70,26,9,'#fff');ell(wx+110,62,20,7,'rgba(255,255,255,.8)')}
+ circ(1030,52,22,'#fff');cx.strokeStyle='#13385e';cx.lineWidth=3;cx.beginPath();cx.arc(1030,52,22,0,Math.PI*2);cx.stroke();cx.beginPath();cx.moveTo(1030,52);cx.lineTo(1030,38);cx.moveTo(1030,52);cx.lineTo(1040,56);cx.stroke();
+ rr(322,20,86,40,6,'#1f9d82');cx.fillStyle='#fff';cx.font='800 14px Nunito,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('WARD 2',365,40);
+ cx.fillStyle='#9cc0ba';cx.fillRect(0,FLOOR,10,WH);cx.fillRect(WW-10,FLOOR,10,WH);cx.fillRect(0,WH-10,WW,10);
+ const T=tgt();if(T&&S.started){const p=.5+.5*Math.sin(t*5);cx.strokeStyle=`rgba(255,183,3,${.5+p*.5})`;cx.lineWidth=4;cx.setLineDash([10,8]);cx.beginPath();cx.ellipse(T.x+T.w/2,T.y+T.h/2,T.w/2+24+p*6,T.h/2+18+p*4,0,0,Math.PI*2);cx.stroke();cx.setLineDash([])}
+}
+
+function drawArrow(){const T=tgt();if(!T||!S.started||modal)return;const tx=T.x+T.w/2,ty=T.y+T.h/2,dx=tx-S.px,dy=ty-S.py,d=Math.hypot(dx,dy);if(d<110)return;
+ const a=Math.atan2(dy,dx),ax=S.px+Math.cos(a)*58,ay=S.py-24+Math.sin(a)*40;cx.save();cx.translate(ax,ay);cx.rotate(a);cx.beginPath();cx.moveTo(18,0);cx.lineTo(-10,-12);cx.lineTo(-4,0);cx.lineTo(-10,12);cx.closePath();cx.fillStyle='#ffb703';cx.fill();cx.strokeStyle='#0b2440';cx.lineWidth=2;cx.stroke();cx.restore();
+ cx.font=`800 ${12/zoom}px Nunito,sans-serif`;cx.fillStyle='#0b2440';cx.textAlign='center';cx.fillText(Math.round(d/40)+' m',ax+Math.cos(a)*-4,ay+22/zoom)}
+
+function drawMini(){const W=mm.width,H=mm.height;if(!W)return;mx.setTransform(1,0,0,1,0,0);mx.fillStyle='#0b2440';mx.fillRect(0,0,W,H);const s=Math.min(W/WW,H/WH)*.96,ox=(W-WW*s)/2,oy=(H-WH*s)/2;
+ mx.fillStyle='#e7f1ef';mx.fillRect(ox,oy,WW*s,WH*s);mx.fillStyle='#b8d6d1';mx.fillRect(ox,oy,WW*s,FLOOR*s);const T=tgt();
+ for(const o of OBJ){if(o.deco)continue;mx.fillStyle=T&&T.id===o.id&&Math.sin(t*6)>0?'#ffb703':'#5b7fa6';mx.fillRect(ox+o.x*s,oy+o.y*s,Math.max(3,o.w*s),Math.max(3,o.h*s))}
+ mx.beginPath();mx.arc(ox+S.px*s,oy+S.py*s,4*dpr,0,7);mx.fillStyle='#e63946';mx.fill();mx.strokeStyle='#fff';mx.lineWidth=1.5*dpr;mx.stroke()}
+
+function collide(){for(const o of OBJ){if(o.nc)continue;const fx=o.id==='fan'?{x:o.x,y:o.y,w:o.w,h:o.h}:o;const L=fx.x-14,R=fx.x+fx.w+14,Tp=fx.y-6,B=fx.y+fx.h+10;
+ if(S.px>L&&S.px<R&&S.py>Tp&&S.py<B){const d=[S.px-L,R-S.px,S.py-Tp,B-S.py],m=Math.min(...d);if(m===d[0])S.px=L;else if(m===d[1])S.px=R;else if(m===d[2])S.py=Tp;else S.py=B}}
+ S.px=Math.max(28,Math.min(WW-28,S.px));S.py=Math.max(FLOOR+30,Math.min(WH-20,S.py))}
+function dRect(o){const dx=Math.max(o.x-S.px,0,S.px-(o.x+o.w)),dy=Math.max(o.y-S.py,0,S.py-(o.y+o.h));return Math.hypot(dx,dy)}
+
+let last=0;
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;
+ if(S.started&&!modal){let vx=IOS.right-IOS.left+joy.x,vy=IOS.down-IOS.up+joy.y;const m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}
+  if(m>.08){S.px+=vx*240*dt;S.py+=vy*240*dt;walk+=dt*12;if(Math.abs(vx)>.1)face=Math.sign(vx)}else walk=0;collide()}
+ let best=null,bd=56;for(const o of OBJ){if(o.deco)continue;const d=dRect(o);if(d<bd){bd=d;best=o}}near=S.started?best:null;
+ $('#act').classList.toggle('ready',!!near&&!modal);
+ const vw=cw/zoom,vh=ch/zoom;camX=vw>=WW?(WW-vw)/2:Math.max(-10,Math.min(WW-vw+10,S.px-vw/2));const top=-($('#top').offsetHeight+10)/zoom;
+ camY=vh>=WH-top?(WH+top-vh)/2:Math.max(top,Math.min(WH-vh+40,S.py-vh*.6));
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#b8d6d1';cx.fillRect(0,0,cw,ch);
+ cx.setTransform(dpr*zoom,0,0,dpr*zoom,-camX*dpr*zoom,-camY*dpr*zoom);
+ drawRoom();const T=tgt();
+ const items=OBJ.map(o=>({y:o.id==='ac'?0:o.y+o.h,f:()=>DRAW[o.id](o)}));items.push({y:S.py,f:drawPlayer});items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+ for(const o of OBJ)drawLabel(o,S.started&&T&&T.id===o.id);drawArrow();drawMini();
+ if(S.started&&S.mi<M.length)S.secs=Math.round((Date.now()-S.t0)/1000);
+ requestAnimationFrame(loop)}
+
+function ui(){$('#pname').textContent=S.name;$('#pc').textContent=`${S.mi}/${M.length}`;$('#pbar').style.width=(S.mi/M.length*100)+'%';$('#sc').textContent=S.stars;
+ const m=M[S.mi];if(!S.started){$('#mtitle').textContent='Start shift';$('#mhint').textContent='Enter your name to begin.'}
+ else if(!m){$('#mtitle').textContent='All tasks completed';$('#mhint').textContent='Press Progress for the summary, or Restart to play again.'}
+ else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Take the ${m.item} to ${O[m.then].name}.`:`Go to the ${O[m.at].name} and press INTERACT.`}
+ $('#invv').textContent=S.inv||'nothing';$('#inv').hidden=!S.inv;
+ const v=S.vit;$('#vT').textContent=v?v.T+'/10':'?';$('#vP').textContent=v?v.P:'?';$('#vR').textContent=v?v.R:'?';$('#vB').textContent=v?v.B:'?';$('#vO').textContent=v&&v.O!=='?'?v.O+'%':'?';
+ $('#vT').style.color=v?(v.T>=7?'#ff8a93':v.T>=4?'#ffd166':'#7ee2b8'):'';
+ $('#skin').textContent={pain:'Grimacing, guarding abdomen, lying rigidly',ease:'Less restless, still guarding on movement',ok:'Relaxed, resting comfortably'}[S.ps];
+ $('#bAudio').textContent='Audio: '+(S.audio?'On':'Off')}
+
+let tt=null;function toast(s){const e=$('#toast');e.textContent=s;e.hidden=false;e.style.top=((innerWidth>700?$('#hud'):$('#top')).getBoundingClientRect().bottom+10)+'px';clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3800)}
+let ac=null;function beep(f,d,ty,g){if(!S.audio)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.type=ty||'sine';o.frequency.value=f;v.gain.value=g||.07;o.connect(v);v.connect(ac.destination);o.start();v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(d||.14));o.stop(ac.currentTime+(d||.14))}catch(e){}}
+const good=()=>{beep(660);setTimeout(()=>beep(880),120)},bad=()=>beep(200,.25,'square',.03);
+
+function openSheet(html){$('#msheet').innerHTML=html;$('#modal').hidden=false;modal=true;$('#msheet').scrollTop=0}
+function closeSheet(){$('#modal').hidden=true;modal=false}
+
+function interact(){if(!S.started||modal||!near)return;const m=M[S.mi];
+ if(!m){toast(`${near.name}: ${near.info}`);return}
+ const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Current task is at the ${T.name}.`);beep(330,.1);return}
+ if(S.stage===1){S.inv=null;toast(m.deliver);good();complete(m);return}
+ const order=m.o.map((_,i)=>i).sort(()=>Math.random()-.5);
+ openSheet(`<span class="tag">Task ${S.mi+1}/${M.length} · ${O[m.at].name}</span> <span class="tag ${m.type===COL?'col':''}">${m.type}</span><h2>${m.t}</h2><p>${m.q}</p><div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${m.o[i][0]}</button>`).join('')}</div><div id="fb"></div>`);
+ $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const op=m.o[+b.dataset.i];
+  if(op[1]){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);const st=S.first;if(st)S.stars++;good();
+   $('#fb').innerHTML=`<div class="fb ok"><b>Correct${st?' · +1 ★':''}</b><b>Rationale</b>${m.r}</div><button class="go" id="cont">${m.then?'Collect '+m.item:'Continue'}</button>`;ui();
+   $('#cont').onclick=()=>{closeSheet();S.got[S.mi]=st;if(m.then){S.stage=1;S.inv=m.item;ui();toast(`${m.item} collected. Take it to ${O[m.then].name}.`)}else complete(m)}}
+  else{b.classList.add('bad');b.disabled=true;S.first=false;bad();$('#fb').innerHTML=`<div class="fb bad"><b>Not quite</b>${op[2]} Try again.</div>`}}}
+
+function complete(m){m.done&&m.done();S.mi++;S.stage=0;S.inv=null;S.first=true;ui();try{const b=+localStorage.getItem('painBest')||0;if(S.mi===M.length&&S.stars>b)localStorage.setItem('painBest',S.stars)}catch(e){}
+ if(S.mi===M.length)later(showEnd,1400)}
+
+function summaryRows(){return M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Intervention">${m.short}</td><td data-l="Type">${m.type===COL?'Collaborative':'Independent'}</td><td data-l="Rationale">${m.r}</td></tr>`).join('')}
+function fmt(s){return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
+function showEnd(){openSheet(`<span class="tag">Shift completed</span><h2 id="endH"></h2><p><span class="big">★ ${S.stars}/${M.length}</span> &nbsp; Time: ${fmt(S.secs)}</p>
+ <div class="case"><b>Nursing diagnosis:</b> Acute pain related to physical injury agent (surgical incision), as evidenced by pain score 8/10, guarding behaviour, facial grimacing, tachycardia (104/min) and raised blood pressure (142/88 mmHg).<br><b>Evaluation:</b> After the interventions, pain fell to 3/10, pulse 86/min and BP 128/80 mmHg, with no sedation. The outcome is met; continue regular pain assessment and encourage early mobilisation.</div>
+ <h2>Summary of interventions & rationales</h2><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Intervention</th><th>Type</th><th>Rationale</th></tr></thead><tbody>${summaryRows()}</tbody></table></div>
+ <button class="go" id="again">Play again</button> <button class="go alt" id="roam">Keep exploring</button>`);
+ $('#endH').textContent=`Well done, ${S.name}!`;$('#again').onclick=()=>{closeSheet();reset()};$('#roam').onclick=closeSheet}
+
+function reset(){timers.forEach(clearTimeout);timers=[];const n=S.name,a=S.audio;S=FRESH();S.name=n;S.audio=a;S.started=true;S.t0=Date.now();ui();toast('Shift started. Follow the yellow arrow to Bed 3.')}
+
+$('#sform').onsubmit=e=>{e.preventDefault();S.name=($('#nameIn').value.trim()||'Student').slice(0,24);S.started=true;S.t0=Date.now();$('#start').hidden=true;ui();beep(520);toast('Shift started. Follow the yellow arrow to Bed 3.')};
+$('#act').onclick=interact;
+$('#bReset').onclick=()=>{if(S.started)reset()};
+$('#bAudio').onclick=()=>{S.audio=!S.audio;ui();beep(600)};
+$('#bGuide').onclick=()=>openSheet(`<span class="tag">Guide</span><h2>How to play</h2><ul><li><b>Move:</b> joystick (bottom left), or arrow keys / WASD.</li><li><b>Interact:</b> the INTERACT button, or the E / Space key, when you are close to an object.</li><li>Follow the <b>yellow arrow</b> and the flashing circle to each task location.</li><li>Some tasks require you to <b>collect an item</b> first, then take it to Bed 3.</li><li>A correct answer on the first attempt = <b>+1 ★</b>. Read the rationale for every intervention.</li></ul><div class="case"><b>Clinical note:</b> This simulation is for an adult patient. Doses and values are teaching examples; always follow the doctor's prescription and hospital protocol.</div><button class="go" id="ok1">Got it</button>`)||($('#ok1').onclick=closeSheet);
+$('#bAch').onclick=()=>{let best=0;try{best=+localStorage.getItem('painBest')||0}catch(e){}
+ openSheet(`<span class="tag">Progress</span><h2>Shift progress</h2><p>★ ${S.stars} · Tasks ${S.mi}/${M.length} · Best on this device: ★ ${best}</p><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Task</th><th>Status</th></tr></thead><tbody>${M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Task">${m.t}</td><td data-l="Status">${i<S.mi?(S.got[i]?'Completed ★':'Completed'):i===S.mi?'In progress':'Not started'}</td></tr>`).join('')}</tbody></table></div>${S.mi===M.length?'<button class="go" id="sum">View summary & rationales</button> ':''}<button class="go alt" id="ok2">Close</button>`);
+ $('#ok2').onclick=closeSheet;if($('#sum'))$('#sum').onclick=showEnd};
+$('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#opts'))closeSheet()};
+
+const KM={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(KM[e.key]){IOS[KM[e.key]]=1;e.preventDefault()}if(e.key==='e'||e.key==='E'||e.key===' '){if(!modal){interact();e.preventDefault()}}if(e.key==='Escape'&&modal&&!$('#opts'))closeSheet()});
+addEventListener('keyup',e=>{if(KM[e.key])IOS[KM[e.key]]=0});
+addEventListener('blur',()=>{for(const k in IOS)IOS[k]=0});
+const J=$('#joy'),K=$('#knob');let jid=null;
+function jmove(e){const r=J.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),R=r.width/2-14,d=Math.hypot(dx,dy),k=d>R?R/d:1;
+ K.style.transform=`translate(${dx*k}px,${dy*k}px)`;joy.x=dx*k/R;joy.y=dy*k/R}
+J.addEventListener('pointerdown',e=>{jid=e.pointerId;J.setPointerCapture(jid);jmove(e)});
+J.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
+const jend=e=>{if(e.pointerId!==jid)return;jid=null;joy.x=joy.y=0;K.style.transform=''};J.addEventListener('pointerup',jend);J.addEventListener('pointercancel',jend);
+
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.started){Object.assign(S,d);S.t0=Date.now()-S.secs*1000;$('#start').hidden=true}ui();requestAnimationFrame(loop)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
