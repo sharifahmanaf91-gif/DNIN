@@ -13,14 +13,15 @@ question with feedback and a rationale. Works on phones (touch joystick) and com
 ## Hyperthermia – tasks
 | # | Task | Location | Type |
 |---|---|---|---|
-| 1 | Assess for chills, rigors, diaphoresis and discomfort | Bed 5 | Independent |
-| 2 | Monitor vital signs 4-hourly and document | Vital Signs Trolley → Bed | Independent |
-| 3 | Tepid sponging for comfort (lukewarm water) | Sink & Basin → Bed | Independent |
-| 4 | Fan (not directed at patient) / lower air-con temperature | Air-con & Fan Panel | Independent |
-| 5 | Light clothing, change damp linen | Linen Cupboard → Bed | Independent |
-| 6 | Paracetamol 1 g PO as prescribed (max 4 g/24 h) | Medication Trolley → Bed | Collaborative |
-| 7 | Oral fluids 2–3 L/day and intake-output chart | Bedside Locker | Independent |
-| 8 | Evaluation, documentation and escalation | Nurses' Station | Independent |
+| 1 | Assess for signs of chills, sweating and general discomfort | Bed 5 | Independent |
+| 2 | Monitor vital signs (especially temperature), respiration and pulse 3–4-hourly | Vital Signs Trolley → Bed | Independent |
+| 3 | Tepid sponging only when appropriate, for comfort | Sink & Basin → Bed | Independent |
+| 4 | Switch on fan / lower air-conditioner temperature | Air-con & Fan Panel | Independent |
+| 5 | Light clothing / remove excessive clothing | Linen Cupboard → Bed | Independent |
+| 6 | Antipyretic (paracetamol 1 g) as prescribed | Medication Trolley → Bed | Collaborative |
+| 7 | Encourage adequate oral fluid intake if not contraindicated | Bedside Locker | Independent |
+| 8 | Document the patient's response | Nurses' Station | Independent |
+| 9 | Report abnormal findings to the doctor | Dr Kumar | Independent |
 
 ## Pain management – tasks
 | # | Task | Location | Type |

@@ -189,6 +189,7 @@ const OBJ=[
  {id:'cupboard',name:'Linen Cupboard',x:30,y:330,w:84,h:170,z:120,info:'Patient gowns, bed sheets and light blankets.'},
  {id:'meds',name:'Medication Trolley',x:900,y:440,w:122,h:70,z:74,info:'Drug chart and ward medications.'},
  {id:'station',name:"Nurses' Station",x:170,y:620,w:290,h:80,z:66,info:'Nursing notes and observation charts.'},
+ {id:'doctor',name:'Dr Kumar (Medical Officer)',x:772,y:640,w:40,h:26,z:0,info:'Dr Kumar is the medical officer on duty today.'},
  {id:'fan',name:'Fan',x:392,y:318,w:36,h:30,z:0,deco:1}
 ];
 const O=Object.fromEntries(OBJ.map(o=>[o.id,o]));
@@ -197,48 +198,53 @@ const M=[
  {at:'bed',t:'Assess the patient',type:IND,
   q:'Mr Ali is shivering under a thick blanket and says he feels cold. His skin is hot to touch. What do these signs indicate?',
   o:[['Body temperature is rising: the hypothalamic set point has been raised',1],['The fever is subsiding and the patient is recovering',0,'A falling temperature (defervescence) is shown by diaphoresis (sweating), not rigors.'],['The patient is hypothermic and needs a heater and thick blankets',0,'Hot skin with a viral infection indicates hyperthermia (pyrexia), not hypothermia.']],
-  r:'Chills and rigors indicate the chill phase, when the hypothalamic set point rises and the body produces and conserves heat. Diaphoresis indicates defervescence, when the set point falls. The phase guides the intervention: during rigors, do not sponge or use a fan; give a light blanket until shivering stops.',
-  short:'Assess for chills, rigors, diaphoresis and general discomfort',done(){S.ps='chill2'}},
+  r:'Chills and sweating are common responses to changes in body temperature regulation during infection. Chills and rigors indicate the chill phase, when the hypothalamic set point rises; sweating (diaphoresis) indicates defervescence, when the set point falls. The phase guides the intervention: during rigors, do not sponge or use a fan; give a light blanket until shivering stops.',
+  short:'Assess for signs of chills, sweating and general discomfort',done(){S.ps='chill2'}},
  {at:'monitor',then:'bed',item:'Vital signs equipment',t:'Monitor vital signs',type:IND,
-  q:'You collect the vital signs equipment. How often should this febrile patient\'s vital signs be monitored?',
-  o:[['4-hourly, and more frequently if temperature is ≥38.5 °C',1],['Once daily during the doctor\'s ward round',0,'Too infrequent. Temperature, pulse and respiration can change within a few hours.'],['Only when the patient complains',0,'Patients do not always report deterioration. Monitoring must be scheduled.']],
-  r:'Fever increases the metabolic rate, causing tachycardia and tachypnoea. Regular monitoring and documentation detect early deterioration (e.g., dehydration or sepsis) so that prompt action can be taken.',
+  q:'You collect the vital signs equipment. How often should this febrile patient\'s temperature, pulse and respiration be monitored?',
+  o:[['Every 3–4 hours, especially the temperature, and more frequently if it is ≥38.5 °C',1],['Once daily during the doctor\'s ward round',0,'Too infrequent. Temperature, pulse and respiration can change within a few hours.'],['Only when the patient complains',0,'Patients do not always report deterioration. Monitoring must be scheduled.']],
+  r:'To detect any abnormality for further intervention. Fever increases the metabolic rate, causing tachycardia and tachypnoea. Regular monitoring, especially of the temperature, detects early deterioration (e.g., dehydration or sepsis) so that prompt action can be taken.',
   deliver:'Vital signs: T 39.2 °C, P 112/min, RR 24/min, BP 118/76 mmHg, SpO₂ 97% on room air. Recorded on the observation chart.',
-  short:'Monitor vital signs 4-hourly and document',
+  short:'Monitor vital signs (especially temperature), respiration and pulse 3–4-hourly',
   done(){S.vit={T:39.2,P:112,R:24,B:'118/76',O:97};later(()=>{S.ps='sweat';ui();toast('30 minutes later… Mr Ali has stopped shivering. He is now diaphoretic and feels hot.')},2600)}},
  {at:'sink',then:'bed',item:'Basin & face cloths',t:'Tepid sponging',type:IND,
-  q:'Mr Ali is diaphoretic and says he feels very hot. You prepare tepid sponging for comfort. Choose the correct water:',
+  q:'Mr Ali is diaphoretic and says he feels very hot. Tepid sponging is appropriate now for comfort. Choose the correct water:',
   o:[['Tepid (lukewarm) water; sponge the face, axillae and groin',1],['Ice-cold water to reduce the temperature quickly',0,'Cold water causes peripheral vasoconstriction and shivering, which increases heat production.'],['Water mixed with alcohol',0,'Alcohol can be absorbed through the skin and may trigger shivering. It is not recommended.']],
-  r:'Tepid water removes heat by evaporation and conduction without triggering shivering. The effect is temporary, so tepid sponging is a comfort measure, not the main treatment. Stop if the patient starts to shiver.',
+  r:'To provide temporary comfort for a patient who feels excessively hot. Tepid water removes heat by evaporation and conduction without triggering shivering. It is appropriate only when the patient is not shivering, and its effect is short-lived, so it is a comfort measure, not the main treatment.',
   deliver:'Tepid sponging completed. Mr Ali reports feeling more comfortable.',
-  short:'Tepid sponging for comfort only (lukewarm water)',done(){S.vit.T=39.0;S.vit.P=108}},
- {at:'ac',t:'Cool environment',type:IND,
+  short:'Provide tepid sponging only when appropriate, for comfort',done(){S.vit.T=39.0;S.vit.P=108}},
+ {at:'ac',t:'Fan & air-conditioner',type:IND,
   q:'The room is warm and poorly ventilated. What is the best action?',
   o:[['Switch on the fan (not directed at the patient) and lower the air-conditioner temperature',1],['Direct the fan at full speed onto the patient\'s face',0,'Direct airflow can trigger shivering and makes the patient uncomfortable.'],['Switch off the fan and close the windows so the patient does not catch a chill',0,'A warm, closed room prevents heat loss.']],
-  r:'Moving cool air removes heat from the skin by convection. Avoid directing airflow straight at the patient, as it may cause shivering.',
-  short:'Fan (not directed at patient) / lower air-con temperature',done(){S.fan=true;S.vit.T=38.9;toast('Fan switched on and air-conditioner lowered to 24 °C.')}},
+  r:'To promote heat loss. Moving cool air removes heat from the skin by convection. Avoid directing airflow straight at the patient, as it may cause shivering.',
+  short:'Switch on the fan / lower the air-conditioner temperature',done(){S.fan=true;S.vit.T=38.9;toast('Fan switched on and air-conditioner lowered to 24 °C.')}},
  {at:'cupboard',then:'bed',item:'Cotton gown & sheets',t:'Light clothing',type:IND,
-  q:'Mr Ali\'s clothes and bed sheets are damp with sweat. Choose from the linen cupboard:',
-  o:[['A light, loose cotton gown and dry bed sheets',1],['A thick sweater and two blankets',0,'Heavy clothing traps heat and prevents heat loss.'],['No change needed; let them dry on their own',0,'Damp linen is uncomfortable and can impair skin integrity.']],
-  r:'Light clothing allows heat loss by radiation and evaporation. Changing damp linen promotes comfort and protects skin integrity. If the patient shivers again, give a light blanket until shivering stops.',
-  deliver:'Gown and bed linen changed. Mr Ali is now wearing a light cotton gown.',
-  short:'Light clothing, remove excess clothing, change damp linen',done(){S.ps='cool';S.vit.T=38.8}},
- {at:'meds',then:'bed',item:'Tab. Paracetamol 1 g',t:'Administer antipyretic',type:COL,
-  q:'Doctor\'s order: Tab. Paracetamol 1 g PO 6-hourly PRN for fever. Before administering, which is correct?',
+  q:'Mr Ali is wearing a thick shirt and his bed sheets are damp with sweat. Choose from the linen cupboard:',
+  o:[['A light, loose cotton gown; remove excessive clothing and change to dry sheets',1],['A thick sweater and two blankets',0,'Heavy clothing traps heat and prevents heat loss.'],['No change needed; let them dry on their own',0,'Damp linen is uncomfortable and can impair skin integrity.']],
+  r:'To promote heat loss. Light clothing allows heat to leave the body by radiation and evaporation. Changing damp linen also promotes comfort and protects skin integrity. If the patient shivers again, give a light blanket until shivering stops.',
+  deliver:'Excess clothing removed and bed linen changed. Mr Ali is now wearing a light cotton gown.',
+  short:'Use light clothing / remove excessive clothing',done(){S.ps='cool';S.vit.T=38.8}},
+ {at:'meds',then:'bed',item:'Tab. Paracetamol 1 g',t:'Antipyretic medication',type:COL,
+  q:'Doctor\'s order: Tab. Paracetamol 1 g PO 6-hourly PRN for fever. Before giving it, which is correct?',
   o:[['1 g 4–6-hourly, maximum 4 g in 24 hours; check allergies, the rights of medication administration and the time of the last dose',1],['1 g 2-hourly until the fever settles',0,'This frequency exceeds the maximum daily dose and risks hepatotoxicity.'],['2 g stat so the fever settles faster',0,'This exceeds the prescribed dose. A nurse must not change a dose without a doctor\'s order.']],
-  r:'Paracetamol inhibits prostaglandin E₂ synthesis in the hypothalamus, lowering the set point and therefore body temperature. This is a collaborative intervention: give it as prescribed and reassess the temperature 30–60 minutes after administration.',
-  deliver:'Paracetamol 1 g PO given and signed on the drug chart. Reassess temperature in 30–60 minutes.',
-  short:'Administer paracetamol 1 g PO as prescribed (max 4 g/24 h)',done(){}},
+  r:'To help reduce the fever. Paracetamol inhibits prostaglandin E₂ synthesis in the hypothalamus, lowering the set point and therefore body temperature. This is a collaborative intervention: give it as prescribed by the doctor and reassess the temperature 30–60 minutes after administration.',
+  deliver:'Paracetamol 1 g PO given as prescribed and signed on the drug chart. Reassess temperature in 30–60 minutes.',
+  short:'Give antipyretic (e.g., paracetamol 1 g) as prescribed by the doctor',done(){}},
  {at:'locker',t:'Oral fluid intake',type:IND,
   q:'Mr Ali is sweating profusely and his lips are dry. What is your action?',
-  o:[['Encourage oral fluids of 2–3 L/day (unless contraindicated) and maintain an intake-output chart',1],['Restrict fluids so he does not need the toilet often',0,'Febrile patients lose fluid. Restricting intake increases the risk of dehydration.'],['Give water only when the patient asks',0,'A weak patient may not ask. Encourage fluids actively.']],
-  r:'Fever increases insensible fluid loss through diaphoresis and tachypnoea. Adequate fluids prevent dehydration, and the intake-output chart evaluates hydration status. Use caution in patients with heart failure or renal impairment.',
-  short:'Encourage oral fluids 2–3 L/day & intake-output chart',done(){toast('Mr Ali drank 400 mL of water. Recorded on the intake-output chart.')}},
- {at:'station',t:'Evaluation & documentation',type:IND,
-  q:'60 minutes after paracetamol: T 37.6 °C, P 92/min, RR 20/min, BP 116/74 mmHg. Mr Ali is comfortable and has drunk 400 mL. What is the next action?',
-  o:[['Document, continue 4-hourly monitoring, and report to the doctor if temperature is ≥38.5 °C or warning signs appear',1],['Give another dose of paracetamol so the temperature normalises faster',0,'The next dose is due only after 4–6 hours, and only if needed.'],['Stop monitoring because the fever has settled',0,'Fever from a viral infection can recur. Monitoring must continue.']],
-  r:'Evaluation shows whether the expected outcome is met (temperature 36.5–37.5 °C, no signs of dehydration). Documentation ensures continuity of care, and early escalation to the doctor detects complications such as dehydration or sepsis.',
-  short:'Re-evaluate, document & escalate if needed',done(){S.vit={T:37.6,P:92,R:20,B:'116/74',O:98};S.ps='ok'}}
+  o:[['Encourage adequate oral fluids (about 2–3 L/day) unless contraindicated, and maintain an intake-output chart',1],['Restrict fluids so he does not need the toilet often',0,'Febrile patients lose fluid. Restricting intake increases the risk of dehydration.'],['Give water only when the patient asks',0,'A weak patient may not ask. Encourage fluids actively.']],
+  r:'To maintain adequate hydration. Fever increases insensible fluid loss through diaphoresis and tachypnoea, so fluids prevent dehydration. The intake-output chart shows whether intake is enough. Fluids may be restricted in patients with heart failure or renal impairment.',
+  short:'Encourage adequate oral fluid intake if not contraindicated',done(){toast('Mr Ali drank 400 mL of water. Recorded on the intake-output chart.')}},
+ {at:'station',t:'Document the response',type:IND,
+  q:'60 minutes after paracetamol: T 37.6 °C, P 92/min, RR 20/min, BP 116/74 mmHg. Mr Ali is comfortable and has drunk 400 mL. What should you document?',
+  o:[['Temperature before and after, the interventions given with times, the patient\'s response, vital signs and fluid intake',1],['Only "Fever settled"',0,'This is too vague. Other nurses cannot see what was done or how well it worked.'],['Nothing until the end of the shift, then write it from memory',0,'Delayed documentation is inaccurate and can cause errors such as a repeated dose.']],
+  r:'To provide evidence that nursing care was delivered and the patient\'s response was assessed. Accurate, timely documentation ensures continuity of care and is a legal record of nursing practice.',
+  short:'Document the patient\'s response to interventions',done(){S.vit={T:37.6,P:92,R:20,B:'116/74',O:98};S.ps='ok'}},
+ {at:'doctor',t:'Report abnormal findings',type:IND,
+  q:'Dr Kumar asks you when he should be informed about Mr Ali. Which findings should you report to the doctor?',
+  o:[['Temperature still ≥38.5 °C despite the antipyretic, or new signs such as hypotension, persistent tachycardia, reduced urine output, altered consciousness, rash or bleeding',1],['Temperature 37.6 °C after paracetamol, and the patient is comfortable',0,'This is the expected response. Document it and continue monitoring.'],['Mr Ali asking for a change of gown',0,'This is a normal request. Help him and continue routine care.']],
+  r:'To identify any deterioration early. Persistent fever and abnormal vital signs may signal complications such as dehydration, sepsis or, in viral infections such as dengue, plasma leakage and bleeding. Prompt reporting allows the doctor to review the patient and the treatment plan.',
+  short:'Report any abnormal findings to the doctor',done(){toast('Dr Kumar: "Good. Inform me early if his fever persists or his vital signs change."')}}
 ];
 const FRESH=()=>({name:'Student',started:false,mi:0,stage:0,stars:0,first:true,inv:null,t0:0,secs:0,got:[],px:300,py:700,ps:'chill',vit:null,fan:false,audio:true});
 let S=FRESH();
@@ -291,6 +297,7 @@ const DRAW={
  station(o){const {x,y,w,h,z}=o;box(o,'#5b7fa6','#3f6288');const tp=y-z;
   rr(x+20,tp-30,64,42,5,'#0d1b2a','#2f4b6b');rr(x+26,tp-24,52,28,3,'#1d4e80');rr(x+46,tp+10,12,8,2,'#2f4b6b');
   for(let i=0;i<3;i++)rr(x+110+i*44,tp+14+i*4,34,44,3,'#fff','#c9d6e2');rr(x+250,tp+16,22,30,4,'#ffb703')},
+ doctor(o){const x=o.x+20,y=o.y+20;ell(x,y,16,6,'rgba(19,56,94,.22)');rr(x-8,y-12,6,12,3,'#3f4a5a');rr(x+2,y-12,6,12,3,'#3f4a5a');rr(x-14,y-44,28,34,10,'#fff','#13385e',2);rr(x-4,y-44,8,20,2,'#5fb7e8');cx.strokeStyle='#2b2118';cx.lineWidth=2;cx.beginPath();cx.arc(x,y-32,8,.2,Math.PI-.2);cx.stroke();circ(x+7,y-26,3,'#9aa9b8');circ(x,y-54,13,'#d9a77f');cx.beginPath();cx.arc(x,y-57,13.5,Math.PI,0);cx.fillStyle='#2b2118';cx.fill();circ(x-4,y-53,1.8,'#2b2118');circ(x+4,y-53,1.8,'#2b2118');cx.strokeStyle='#7a3b2e';cx.lineWidth=1.6;cx.beginPath();cx.arc(x,y-49,4,.3,Math.PI-.3);cx.stroke()},
  fan(o){const fx=o.x+18,fy=o.y+15;ell(fx,fy+6,18,7,'rgba(19,56,94,.18)');ell(fx,fy,15,6,'#8ea4bb');cx.strokeStyle='#8ea4bb';cx.lineWidth=4;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx,fy-66);cx.stroke();
   circ(fx,fy-82,22,'rgba(255,255,255,.85)');const a=S.fan?t*18:0.4;for(let i=0;i<3;i++){const b=a+i*2.094;cx.beginPath();cx.ellipse(fx+Math.cos(b)*10,fy-82+Math.sin(b)*10,11,5,b,0,Math.PI*2);cx.fillStyle='#5fb7e8';cx.fill()}
   circ(fx,fy-82,4,'#13385e');cx.strokeStyle='#9aa9b8';cx.lineWidth=1.5;cx.beginPath();cx.arc(fx,fy-82,22,0,Math.PI*2);cx.stroke()}
@@ -306,7 +313,7 @@ function drawPlayer(){const x=S.px,y=S.py,b=Math.abs(Math.sin(walk))*3;
  cx.font=`800 ${12/zoom*1.05}px Nunito,sans-serif`;const tw=cx.measureText(S.name).width+12/zoom;
  rr(x-tw/2,y-92-b,tw,16/zoom+2,6,'#13385e');cx.fillStyle='#ffb703';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(S.name,x,y-92-b+(16/zoom+2)/2)}
 
-function labelY(o){return o.id==='bed'?o.y-o.z-60:o.id==='ac'?14:o.id==='station'?o.y-o.z-44:o.id==='fan'?0:o.y-o.z-14}
+function labelY(o){return o.id==='bed'?o.y-o.z-60:o.id==='ac'?14:o.id==='station'?o.y-o.z-44:o.id==='fan'?0:o.id==='doctor'?o.y-58:o.y-o.z-14}
 function drawLabel(o,tg){if(o.deco)return;const fs=12/zoom;cx.font=`800 ${fs}px Nunito,sans-serif`;const s=o.name,w=cx.measureText(s).width+fs*1.2,x=o.x+o.w/2,y=labelY(o),hh=fs*1.7;
  const isN=near&&near.id===o.id;rr(x-w/2,y-hh,w,hh,hh/2,tg?'#ffb703':isN?'#1f9d82':'rgba(255,255,255,.92)',tg?'#c98a00':'rgba(19,56,94,.4)',1.5);
  cx.fillStyle=tg?'#0b2440':isN?'#fff':'#13385e';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,x,y-hh/2)}
@@ -391,7 +398,7 @@ function complete(m){m.done&&m.done();S.mi++;S.stage=0;S.inv=null;S.first=true;u
 function summaryRows(){return M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Intervention">${m.short}</td><td data-l="Type">${m.type===COL?'Collaborative':'Independent'}</td><td data-l="Rationale">${m.r}</td></tr>`).join('')}
 function fmt(s){return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
 function showEnd(){openSheet(`<span class="tag">Shift completed</span><h2 id="endH"></h2><p><span class="big">★ ${S.stars}/${M.length}</span> &nbsp; Time: ${fmt(S.secs)}</p>
- <div class="case"><b>Nursing diagnosis:</b> Hyperthermia related to viral infection, as evidenced by temperature 39.2 °C, tachycardia (112/min) and tachypnoea (24/min).<br><b>Evaluation:</b> After the interventions, temperature fell to 37.6 °C, pulse 92/min and RR 20/min, and the patient is taking oral fluids well. The outcome is partially met; continue 4-hourly monitoring.</div>
+ <div class="case"><b>Nursing diagnosis:</b> Hyperthermia related to viral infection, as evidenced by temperature 39.2 °C, tachycardia (112/min) and tachypnoea (24/min).<br><b>Evaluation:</b> After the interventions, temperature fell to 37.6 °C, pulse 92/min and RR 20/min, and the patient is taking oral fluids well. The outcome is partially met; continue 3–4-hourly monitoring, document the response and report abnormal findings early.</div>
  <h2>Summary of interventions & rationales</h2><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Intervention</th><th>Type</th><th>Rationale</th></tr></thead><tbody>${summaryRows()}</tbody></table></div>
  <button class="go" id="again">Play again</button> <button class="go alt" id="roam">Keep exploring</button>`);
  $('#endH').textContent=`Well done, ${S.name}!`;$('#again').onclick=()=>{closeSheet();reset()};$('#roam').onclick=closeSheet}
