@@ -182,62 +182,62 @@ const cv=$('#cv'),cx=cv.getContext('2d'),mm=$('#mm'),mx=mm.getContext('2d');
 const WW=1100,WH=780,FLOOR=112;
 const OBJ=[
  {id:'bed',name:'Bed 3',x:470,y:290,w:160,h:250,z:34,info:'Mrs Siti is lying very still in bed.'},
- {id:'monitor',name:'Vital Signs Trolley',x:666,y:300,w:62,h:56,z:96,info:'Thermometer, sphygmomanometer, pulse oximeter and pain scale chart.'},
+ {id:'monitor',name:'Vital Signs Trolley',x:666,y:300,w:62,h:56,z:96,info:'Sphygmomanometer, pulse oximeter, thermometer and pain scale chart.'},
  {id:'locker',name:'Bedside Locker',x:666,y:452,w:66,h:60,z:52,info:'Patient\'s phone, headphones and water jug.'},
- {id:'sink',name:'Sink & Basin',x:170,y:118,w:132,h:58,z:66,info:'Hand wash, alcohol hand rub and clean gloves.'},
+ {id:'sink',name:'Sink & Basin',x:170,y:118,w:132,h:58,z:66,info:'Hand wash and alcohol hand rub. Remember hand hygiene before and after patient contact.'},
  {id:'ac',name:'Light & Air-con Panel',x:850,y:116,w:100,h:40,z:0,nc:1,info:'Ward lights, curtains and air-conditioner controls.'},
  {id:'cupboard',name:'Linen Cupboard',x:30,y:330,w:84,h:170,z:120,info:'Pillows, sheets and blankets.'},
- {id:'meds',name:'Medication Trolley',x:900,y:440,w:122,h:70,z:74,info:'Drug chart, analgesics and controlled drug register.'},
+ {id:'meds',name:'Medication Trolley',x:900,y:440,w:122,h:70,z:74,info:'Drug chart and ward medications.'},
  {id:'station',name:"Nurses' Station",x:170,y:620,w:290,h:80,z:66,info:'Nursing notes, pain assessment and observation charts.'},
+ {id:'doctor',name:'Dr Lee (Medical Officer)',x:772,y:640,w:40,h:26,z:0,info:'Dr Lee is the surgical medical officer on duty today.'},
  {id:'fan',name:'Fan',x:392,y:318,w:36,h:30,z:0,deco:1}
 ];
 const O=Object.fromEntries(OBJ.map(o=>[o.id,o]));
 const IND='Independent nursing intervention',COL='Collaborative intervention (as prescribed)';
 const M=[
- {at:'bed',t:'Pain assessment',type:IND,
-  q:'Mrs Siti is on post-operative day 1 after an open appendicectomy. She is lying still, guarding her abdomen and grimacing. What should you do first?',
-  o:[['Perform a comprehensive pain assessment using PQRST and a 0–10 numerical rating scale (NRS), accepting her self-report',1],['Judge the pain from her facial expression only',0,'Non-verbal cues support, but do not replace, the patient\'s self-report. Pain is what the patient says it is.'],['Wait until her vital signs change before assessing pain',0,'Vital signs may stay normal even in severe pain. Delaying assessment delays relief.']],
-  r:'Pain is subjective, so the patient\'s self-report is the most reliable indicator. PQRST (Provoking factors, Quality, Region/Radiation, Severity, Timing) and the NRS give a baseline for planning analgesia and evaluating its effect. She reports a sharp, constant pain at the incision site, worse on movement and coughing: 8/10.',
-  short:'Assess pain with PQRST and the numerical rating scale (0–10)',done(){S.vit={T:8,P:'?',R:'?',B:'?',O:'?'};toast('Pain score recorded: 8/10 (severe). Sharp, constant incisional pain, worse on movement.')}},
- {at:'monitor',then:'bed',item:'Vital signs equipment',t:'Vital signs & pain score',type:IND,
-  q:'You measure her vital signs. Which findings commonly accompany acute pain?',
-  o:[['Tachycardia, raised blood pressure, tachypnoea and diaphoresis',1],['Bradycardia, hypotension and slow breathing',0,'These are not typical of acute pain; they may suggest opioid overdose or another problem.'],['No changes, because pain never affects vital signs',0,'Acute pain activates the sympathetic nervous system, which usually changes the vital signs.']],
-  r:'Acute pain triggers the sympathetic "fight or flight" response, raising heart rate, blood pressure and respiratory rate. Pain is documented together with the vital signs (the "fifth vital sign") so trends can be tracked.',
-  deliver:'Vital signs: P 104/min, RR 22/min, BP 142/88 mmHg, SpO₂ 97% on room air, T 37.2 °C. Pain 8/10. Recorded on the observation chart.',
-  short:'Monitor vital signs with pain score as the fifth vital sign',done(){S.vit={T:8,P:104,R:22,B:'142/88',O:97}}},
- {at:'sink',then:'bed',item:'Clean gloves',t:'Wound inspection',type:IND,
-  q:'The pain is around the incision. Before checking the wound dressing, what should you do?',
-  o:[['Perform hand hygiene, then inspect the dressing for bleeding, swelling, discharge and abdominal distension',1],['Remove the dressing immediately to look at the wound',0,'Unnecessary removal of the dressing exposes the wound to infection. Inspect it first and follow the dressing plan.'],['Skip the wound check because pain is normal after surgery',0,'Increasing or unusual pain may signal a complication such as bleeding, haematoma or infection.']],
-  r:'Hand hygiene prevents surgical site infection. Inspecting the wound identifies complications (bleeding, haematoma, infection, distension) that can cause or worsen pain and need medical review.',
-  deliver:'Dressing dry and intact. No bleeding, swelling or abdominal distension.',
-  short:'Hand hygiene and inspect the surgical wound for complications',done(){}},
- {at:'meds',then:'bed',item:'IV Tramadol 50 mg',t:'Administer analgesia',type:COL,
-  q:'Doctor\'s order: IV Tramadol 50 mg 8-hourly PRN for moderate to severe pain, and Tab. Paracetamol 1 g 6-hourly. Before giving the tramadol, which is correct?',
-  o:[['Check allergies, the rights of medication administration, time of the last dose, RR and sedation level; give as prescribed and reassess pain 30 minutes later',1],['Give 100 mg because the pain is severe',0,'This exceeds the prescribed dose. A nurse must not change a dose without a doctor\'s order.'],['Withhold analgesia until the pain reaches 10/10',0,'Analgesia works best before pain becomes severe. Delaying it causes unnecessary suffering and slows recovery.']],
-  r:'Tramadol is an opioid analgesic: it acts on μ-opioid receptors and inhibits serotonin and noradrenaline reuptake, reducing pain transmission. Combining it with regular paracetamol (multimodal analgesia) gives better relief with less opioid. Check RR and sedation because opioids can cause respiratory depression; reassess pain 15–30 minutes after an IV dose and watch for nausea and dizziness.',
-  deliver:'IV Tramadol 50 mg given slowly and signed on the drug chart. Reassess pain in 30 minutes.',
-  short:'Administer prescribed analgesia (multimodal) and monitor side effects',done(){S.ps='ease'}},
- {at:'cupboard',then:'bed',item:'Extra pillows',t:'Positioning & splinting',type:IND,
-  q:'Mrs Siti says moving and coughing make the pain worse. Choose the best position and support:',
-  o:[['Semi-Fowler\'s position with knees slightly flexed; hold a pillow over the incision when coughing or moving',1],['Flat supine with legs straight',0,'This stretches the abdominal muscles and puts tension on the incision.'],['Prone (lying on the abdomen)',0,'This puts direct pressure on the surgical wound.']],
-  r:'Semi-Fowler\'s position with flexed knees relaxes the abdominal muscles and reduces tension on the incision. Splinting with a pillow supports the wound during coughing and movement, so she can deep breathe and cough effectively and prevent chest complications.',
-  deliver:'Mrs Siti repositioned in semi-Fowler\'s position with a pillow for splinting.',
-  short:'Semi-Fowler\'s position with flexed knees; pillow splinting',done(){S.vit.T=6;S.vit.P=98}},
+ {at:'bed',t:'Assess the pain',type:IND,
+  q:'Mrs Siti is on post-operative day 1 after an open appendicectomy. She is lying still, guarding her abdomen and grimacing. What should you assess?',
+  o:[['The location, duration, characteristics and severity of the pain (0–10 scale), and the factors that aggravate or relieve it',1],['Only whether she has pain: yes or no',0,'A yes/no answer gives no baseline. You cannot plan care or evaluate the effect of interventions without details and a pain score.'],['Judge the pain from her facial expression only',0,'Non-verbal cues support, but do not replace, the patient\'s self-report. Pain is what the patient says it is.']],
+  r:'To identify the possible cause of pain and guide appropriate nursing interventions. A full assessment (location, duration, characteristics, severity, aggravating and relieving factors) gives a baseline for evaluating interventions. Mrs Siti reports a sharp, constant pain at the incision site since surgery, worse on movement and coughing, slightly relieved by lying still: 8/10.',
+  short:'Assess location, duration, characteristics and aggravating/relieving factors of pain',done(){S.vit={T:8,P:'?',R:'?',B:'?',O:'?'};toast('Pain score recorded: 8/10 (severe). Sharp, constant incisional pain, worse on movement and coughing.')}},
+ {at:'monitor',then:'bed',item:'Vital signs equipment',t:'Monitor vital signs',type:IND,
+  q:'You measure her BP, pulse and respiratory rate. Which findings commonly accompany acute pain?',
+  o:[['Tachycardia, raised blood pressure, tachypnoea and diaphoresis',1],['Bradycardia, hypotension and slow breathing',0,'These are not typical of acute pain. They may suggest another problem and need reporting.'],['No changes, because pain never affects vital signs',0,'Acute pain activates the sympathetic nervous system, which usually changes the vital signs.']],
+  r:'To identify physiological responses associated with pain. Acute pain triggers the sympathetic "fight or flight" response, raising the pulse, blood pressure and respiratory rate. Regular monitoring shows whether these return to normal as the pain is relieved.',
+  deliver:'Vital signs: BP 142/88 mmHg, P 104/min, RR 22/min, SpO₂ 97% on room air, T 37.2 °C. Pain 8/10. Recorded on the observation chart.',
+  short:'Monitor vital signs regularly (BP, pulse, respiratory rate)',done(){S.vit={T:8,P:104,R:22,B:'142/88',O:97}}},
+ {at:'meds',then:'bed',item:'IV Paracetamol 1 g',t:'Assist with analgesia',type:COL,
+  q:'Doctor\'s order: IV Paracetamol 1 g TDS. You are assisting the staff nurse. Which is correct?',
+  o:[['Assist the staff nurse to check the prescription, allergies, rights of medication administration and time of the last dose; infuse over 15 minutes and reassess pain after 30 minutes',1],['Prepare and give it on your own because the staff nurse is busy',0,'A student nurse administers IV medication only under the direct supervision of a registered nurse.'],['Give it every 4 hours because the pain is severe',0,'TDS means three times a day (8-hourly). Giving it more often than prescribed risks exceeding 4 g in 24 hours and causing hepatotoxicity.']],
+  r:'To relieve pain and improve the patient\'s comfort. Paracetamol inhibits prostaglandin synthesis in the central nervous system, which reduces pain transmission. The IV route gives a faster onset than the oral route. TDS means three times a day (8-hourly), and the maximum dose is 4 g in 24 hours.',
+  deliver:'IV Paracetamol 1 g infused over 15 minutes with the staff nurse and countersigned on the drug chart. Reassess pain in 30 minutes.',
+  short:'Assist the staff nurse to give prescribed analgesia (IV Paracetamol 1 g TDS)',done(){S.ps='ease'}},
+ {at:'cupboard',then:'bed',item:'Extra pillows',t:'Comfortable position',type:IND,
+  q:'Mrs Siti says moving makes the pain worse and she finds it hard to take a deep breath. Choose the best position:',
+  o:[['Semi-Fowler\'s position (head of bed raised 30–45°) with knees slightly flexed and supported by a pillow',1],['Flat supine with legs straight',0,'This stretches the abdominal muscles and puts tension on the incision.'],['Prone (lying on the abdomen)',0,'This puts direct pressure on the surgical wound.']],
+  r:'To promote comfort, reduce discomfort and facilitate easier breathing. Semi-Fowler\'s position lowers the diaphragm so the lungs can expand, and flexing the knees relaxes the abdominal muscles and reduces tension on the incision.',
+  deliver:'Mrs Siti assisted into semi-Fowler\'s position with a pillow under her knees.',
+  short:'Assist to a comfortable position (semi-Fowler\'s)',done(){S.vit.T=6;S.vit.P=98}},
  {at:'ac',t:'Calm environment',type:IND,
   q:'The bay is noisy and the lights are bright. Mrs Siti cannot rest. What is the best action?',
   o:[['Dim the lights, reduce noise, keep the room comfortably cool and cluster nursing care to allow rest',1],['Turn the TV up loudly to distract her',0,'Loud noise is a stressor and can increase pain perception.'],['Wake her hourly to ask her pain score',0,'Unnecessary disturbance prevents rest. Assess pain at planned intervals and after each intervention.']],
-  r:'Environmental stressors such as noise and bright light increase anxiety and pain perception. Rest and sleep restore energy and raise pain tolerance, and clustering care minimises disturbance.',
-  short:'Quiet, dim, comfortable environment; cluster care',done(){S.fan=true;S.vit.T=5;toast('Lights dimmed, curtains drawn and noise reduced.')}},
- {at:'locker',t:'Relaxation & distraction',type:IND,
-  q:'Mrs Siti is tense and anxious about the pain. Which non-pharmacological measure is appropriate?',
-  o:[['Teach slow deep breathing and offer distraction, such as her favourite music',1],['Tell her to be patient and bear the pain',0,'This dismisses her pain and increases anxiety.'],['Apply a hot water bottle directly over the incision',0,'Direct heat on a fresh surgical wound can increase bleeding and swelling and risks burns.']],
-  r:'Relaxation reduces muscle tension and anxiety, and distraction shifts attention away from pain. According to the gate control theory, these measures help "close the gate" to pain impulses. They complement, but do not replace, prescribed analgesia.',
-  short:'Deep breathing, relaxation and distraction (music)',done(){S.vit.T=4;S.vit.P=90;toast('Mrs Siti practises slow deep breathing while listening to music.')}},
- {at:'station',t:'Evaluation & documentation',type:IND,
-  q:'30 minutes after the analgesic: pain 3/10, P 86/min, RR 18/min, BP 128/80 mmHg, sedation score 0 (awake and alert). What is the next action?',
-  o:[['Document, continue regular pain assessment, encourage early mobilisation as tolerated, and report uncontrolled pain',1],['Give another dose of tramadol now so the pain reaches 0/10',0,'The next dose is due only after 8 hours, if needed. The aim is tolerable pain that allows function, not always 0/10.'],['Stop pain assessment because the pain is controlled',0,'Pain changes as the analgesic wears off and with movement. Continue regular assessment.']],
-  r:'Re-evaluation shows whether the expected outcome is met (pain ≤3/10, able to rest, deep breathe and mobilise). Documentation ensures continuity of care, and reporting uncontrolled pain allows the doctor to review the analgesic plan.',
-  short:'Re-evaluate, document, mobilise early & report uncontrolled pain',done(){S.vit={T:3,P:86,R:18,B:'128/80',O:98};S.ps='ok'}}
+  r:'To promote relaxation and reduce discomfort. Noise and bright light increase anxiety and pain perception. Rest restores energy and raises pain tolerance, and clustering care minimises disturbance.',
+  short:'Provide a calm and comfortable environment',done(){S.fan=true;S.vit.T=5;toast('Lights dimmed, curtains drawn and noise reduced.')}},
+ {at:'locker',t:'Relaxation & slow breathing',type:IND,
+  q:'Mrs Siti is tense and anxious about the pain. What do you teach her?',
+  o:[['Slow deep breathing (breathe in through the nose, out slowly through pursed lips) and relaxing her shoulders, with calming music if she likes',1],['Tell her to be patient and bear the pain',0,'This dismisses her pain and increases anxiety.'],['Ask her to hold her breath when the pain comes',0,'Breath-holding increases muscle tension and does not relieve pain.']],
+  r:'To reduce tension and promote relaxation, which may help relieve pain. Slow breathing reduces muscle tension and anxiety, and according to the gate control theory, relaxation and distraction help "close the gate" to pain impulses. These measures complement, but do not replace, prescribed analgesia.',
+  short:'Encourage relaxation and slow breathing techniques',done(){S.vit.T=4;S.vit.P=90;toast('Mrs Siti practises slow deep breathing and says she feels calmer.')}},
+ {at:'station',t:'Document the response',type:IND,
+  q:'30 minutes after the analgesic: pain 3/10, BP 128/80 mmHg, P 86/min, RR 18/min. Mrs Siti is resting comfortably. What should you document?',
+  o:[['Pain score before and after, the interventions given with times, the patient\'s response and her vital signs',1],['Only "Pain settled"',0,'This is too vague. Other nurses cannot see what was done or how well it worked.'],['Nothing until the end of the shift, then write it from memory',0,'Delayed documentation is inaccurate and can cause errors such as a repeated dose.']],
+  r:'To provide evidence that nursing care was delivered and the patient\'s response was assessed. Accurate, timely documentation ensures continuity of care and is a legal record of nursing practice.',
+  short:'Document the patient\'s response to interventions',done(){S.vit={T:3,P:86,R:18,B:'128/80',O:98};S.ps='ok'}},
+ {at:'doctor',t:'Report abnormal findings',type:IND,
+  q:'Dr Lee asks you when he should be informed about Mrs Siti. Which findings should you report to the doctor?',
+  o:[['Pain not relieved despite analgesia, or new signs such as a blood-soaked dressing, tachycardia, hypotension, fever or abdominal distension',1],['Pain 3/10 after analgesia',0,'This is the expected response. Document it and continue monitoring.'],['Mrs Siti asking for a drink of water',0,'This is a normal request. Check her diet order and help her.']],
+  r:'To identify any deterioration early. Unrelieved or increasing pain and abnormal vital signs may signal complications such as bleeding, infection or paralytic ileus. Prompt reporting allows the doctor to review the patient and the analgesic plan.',
+  short:'Report any abnormal findings to the doctor',done(){toast('Dr Lee: "Good. Inform me early if her pain is uncontrolled or her vital signs change."')}}
 ];
 const FRESH=()=>({name:'Student',started:false,mi:0,stage:0,stars:0,first:true,inv:null,t0:0,secs:0,got:[],px:300,py:700,ps:'pain',vit:null,fan:false,audio:true});
 let S=FRESH();
@@ -290,6 +290,7 @@ const DRAW={
  station(o){const {x,y,w,h,z}=o;box(o,'#5b7fa6','#3f6288');const tp=y-z;
   rr(x+20,tp-30,64,42,5,'#0d1b2a','#2f4b6b');rr(x+26,tp-24,52,28,3,'#1d4e80');rr(x+46,tp+10,12,8,2,'#2f4b6b');
   for(let i=0;i<3;i++)rr(x+110+i*44,tp+14+i*4,34,44,3,'#fff','#c9d6e2');rr(x+250,tp+16,22,30,4,'#ffb703')},
+ doctor(o){const x=o.x+20,y=o.y+20;ell(x,y,16,6,'rgba(19,56,94,.22)');rr(x-8,y-12,6,12,3,'#3f4a5a');rr(x+2,y-12,6,12,3,'#3f4a5a');rr(x-14,y-44,28,34,10,'#fff','#13385e',2);rr(x-4,y-44,8,20,2,'#5fb7e8');cx.strokeStyle='#2b2118';cx.lineWidth=2;cx.beginPath();cx.arc(x,y-32,8,.2,Math.PI-.2);cx.stroke();circ(x+7,y-26,3,'#9aa9b8');circ(x,y-54,13,'#d9a77f');cx.beginPath();cx.arc(x,y-57,13.5,Math.PI,0);cx.fillStyle='#2b2118';cx.fill();circ(x-4,y-53,1.8,'#2b2118');circ(x+4,y-53,1.8,'#2b2118');cx.strokeStyle='#7a3b2e';cx.lineWidth=1.6;cx.beginPath();cx.arc(x,y-49,4,.3,Math.PI-.3);cx.stroke()},
  fan(o){const fx=o.x+18,fy=o.y+15;ell(fx,fy+6,18,7,'rgba(19,56,94,.18)');ell(fx,fy,15,6,'#8ea4bb');cx.strokeStyle='#8ea4bb';cx.lineWidth=4;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx,fy-66);cx.stroke();
   circ(fx,fy-82,22,'rgba(255,255,255,.85)');const a=S.fan?t*18:0.4;for(let i=0;i<3;i++){const b=a+i*2.094;cx.beginPath();cx.ellipse(fx+Math.cos(b)*10,fy-82+Math.sin(b)*10,11,5,b,0,Math.PI*2);cx.fillStyle='#5fb7e8';cx.fill()}
   circ(fx,fy-82,4,'#13385e');cx.strokeStyle='#9aa9b8';cx.lineWidth=1.5;cx.beginPath();cx.arc(fx,fy-82,22,0,Math.PI*2);cx.stroke()}
@@ -305,11 +306,12 @@ function drawPlayer(){const x=S.px,y=S.py,b=Math.abs(Math.sin(walk))*3;
  cx.font=`800 ${12/zoom*1.05}px Nunito,sans-serif`;const tw=cx.measureText(S.name).width+12/zoom;
  rr(x-tw/2,y-92-b,tw,16/zoom+2,6,'#13385e');cx.fillStyle='#ffb703';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(S.name,x,y-92-b+(16/zoom+2)/2)}
 
-function labelY(o){return o.id==='bed'?o.y-o.z-60:o.id==='ac'?14:o.id==='station'?o.y-o.z-44:o.id==='fan'?0:o.y-o.z-14}
+function labelY(o){return o.id==='bed'?o.y-o.z-60:o.id==='ac'?14:o.id==='station'?o.y-o.z-44:o.id==='fan'?0:o.id==='doctor'?o.y-58:o.y-o.z-14}
 function drawLabel(o,tg){if(o.deco)return;const fs=12/zoom;cx.font=`800 ${fs}px Nunito,sans-serif`;const s=o.name,w=cx.measureText(s).width+fs*1.2,x=o.x+o.w/2,y=labelY(o),hh=fs*1.7;
  const isN=near&&near.id===o.id;rr(x-w/2,y-hh,w,hh,hh/2,tg?'#ffb703':isN?'#1f9d82':'rgba(255,255,255,.92)',tg?'#c98a00':'rgba(19,56,94,.4)',1.5);
  cx.fillStyle=tg?'#0b2440':isN?'#fff':'#13385e';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,x,y-hh/2)}
 
+const the=n=>/^(Dr|Bed) /.test(n)?n:'the '+n;
 function tgt(){const m=M[S.mi];return m?O[S.stage?m.then:m.at]:null}
 
 function drawRoom(){
@@ -357,7 +359,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;
 function ui(){$('#pname').textContent=S.name;$('#pc').textContent=`${S.mi}/${M.length}`;$('#pbar').style.width=(S.mi/M.length*100)+'%';$('#sc').textContent=S.stars;
  const m=M[S.mi];if(!S.started){$('#mtitle').textContent='Start shift';$('#mhint').textContent='Enter your name to begin.'}
  else if(!m){$('#mtitle').textContent='All tasks completed';$('#mhint').textContent='Press Progress for the summary, or Restart to play again.'}
- else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Take the ${m.item} to ${O[m.then].name}.`:`Go to the ${O[m.at].name} and press INTERACT.`}
+ else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Take the ${m.item} to ${O[m.then].name}.`:`Go to ${the(O[m.at].name)} and press INTERACT.`}
  $('#invv').textContent=S.inv||'nothing';$('#inv').hidden=!S.inv;
  const v=S.vit;$('#vT').textContent=v?v.T+'/10':'?';$('#vP').textContent=v?v.P:'?';$('#vR').textContent=v?v.R:'?';$('#vB').textContent=v?v.B:'?';$('#vO').textContent=v&&v.O!=='?'?v.O+'%':'?';
  $('#vT').style.color=v?(v.T>=7?'#ff8a93':v.T>=4?'#ffd166':'#7ee2b8'):'';
@@ -373,7 +375,7 @@ function closeSheet(){$('#modal').hidden=true;modal=false}
 
 function interact(){if(!S.started||modal||!near)return;const m=M[S.mi];
  if(!m){toast(`${near.name}: ${near.info}`);return}
- const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Current task is at the ${T.name}.`);beep(330,.1);return}
+ const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Current task is at ${the(T.name)}.`);beep(330,.1);return}
  if(S.stage===1){S.inv=null;toast(m.deliver);good();complete(m);return}
  const order=m.o.map((_,i)=>i).sort(()=>Math.random()-.5);
  openSheet(`<span class="tag">Task ${S.mi+1}/${M.length} · ${O[m.at].name}</span> <span class="tag ${m.type===COL?'col':''}">${m.type}</span><h2>${m.t}</h2><p>${m.q}</p><div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${m.o[i][0]}</button>`).join('')}</div><div id="fb"></div>`);
@@ -389,7 +391,7 @@ function complete(m){m.done&&m.done();S.mi++;S.stage=0;S.inv=null;S.first=true;u
 function summaryRows(){return M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Intervention">${m.short}</td><td data-l="Type">${m.type===COL?'Collaborative':'Independent'}</td><td data-l="Rationale">${m.r}</td></tr>`).join('')}
 function fmt(s){return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
 function showEnd(){openSheet(`<span class="tag">Shift completed</span><h2 id="endH"></h2><p><span class="big">★ ${S.stars}/${M.length}</span> &nbsp; Time: ${fmt(S.secs)}</p>
- <div class="case"><b>Nursing diagnosis:</b> Acute pain related to physical injury agent (surgical incision), as evidenced by pain score 8/10, guarding behaviour, facial grimacing, tachycardia (104/min) and raised blood pressure (142/88 mmHg).<br><b>Evaluation:</b> After the interventions, pain fell to 3/10, pulse 86/min and BP 128/80 mmHg, with no sedation. The outcome is met; continue regular pain assessment and encourage early mobilisation.</div>
+ <div class="case"><b>Nursing diagnosis:</b> Acute pain related to physical injury agent (surgical incision), as evidenced by pain score 8/10, guarding behaviour, facial grimacing, tachycardia (104/min) and raised blood pressure (142/88 mmHg).<br><b>Evaluation:</b> After the interventions, pain fell to 3/10, pulse 86/min and BP 128/80 mmHg, and RR 18/min. The outcome is met; continue regular pain assessment, document the response and report abnormal findings early.</div>
  <h2>Summary of interventions & rationales</h2><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Intervention</th><th>Type</th><th>Rationale</th></tr></thead><tbody>${summaryRows()}</tbody></table></div>
  <button class="go" id="again">Play again</button> <button class="go alt" id="roam">Keep exploring</button>`);
  $('#endH').textContent=`Well done, ${S.name}!`;$('#again').onclick=()=>{closeSheet();reset()};$('#roam').onclick=closeSheet}

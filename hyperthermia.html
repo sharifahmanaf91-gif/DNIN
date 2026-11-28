@@ -311,6 +311,7 @@ function drawLabel(o,tg){if(o.deco)return;const fs=12/zoom;cx.font=`800 ${fs}px 
  const isN=near&&near.id===o.id;rr(x-w/2,y-hh,w,hh,hh/2,tg?'#ffb703':isN?'#1f9d82':'rgba(255,255,255,.92)',tg?'#c98a00':'rgba(19,56,94,.4)',1.5);
  cx.fillStyle=tg?'#0b2440':isN?'#fff':'#13385e';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,x,y-hh/2)}
 
+const the=n=>/^(Dr|Bed) /.test(n)?n:'the '+n;
 function tgt(){const m=M[S.mi];return m?O[S.stage?m.then:m.at]:null}
 
 function drawRoom(){
@@ -358,7 +359,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;
 function ui(){$('#pname').textContent=S.name;$('#pc').textContent=`${S.mi}/${M.length}`;$('#pbar').style.width=(S.mi/M.length*100)+'%';$('#sc').textContent=S.stars;
  const m=M[S.mi];if(!S.started){$('#mtitle').textContent='Start shift';$('#mhint').textContent='Enter your name to begin.'}
  else if(!m){$('#mtitle').textContent='All tasks completed';$('#mhint').textContent='Press Progress for the summary, or Restart to play again.'}
- else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Take the ${m.item} to ${O[m.then].name}.`:`Go to the ${O[m.at].name} and press INTERACT.`}
+ else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Take the ${m.item} to ${O[m.then].name}.`:`Go to ${the(O[m.at].name)} and press INTERACT.`}
  $('#invv').textContent=S.inv||'nothing';$('#inv').hidden=!S.inv;
  const v=S.vit;$('#vT').textContent=v?v.T.toFixed(1)+'°':'?';$('#vP').textContent=v?v.P:'?';$('#vR').textContent=v?v.R:'?';$('#vB').textContent=v?v.B:'?';$('#vO').textContent=v?v.O+'%':'?';
  $('#vT').style.color=v?(v.T>=38?'#ff8a93':v.T>37.5?'#ffd166':'#7ee2b8'):'';
@@ -374,7 +375,7 @@ function closeSheet(){$('#modal').hidden=true;modal=false}
 
 function interact(){if(!S.started||modal||!near)return;const m=M[S.mi];
  if(!m){toast(`${near.name}: ${near.info}`);return}
- const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Current task is at the ${T.name}.`);beep(330,.1);return}
+ const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Current task is at ${the(T.name)}.`);beep(330,.1);return}
  if(S.stage===1){S.inv=null;toast(m.deliver);good();complete(m);return}
  const order=m.o.map((_,i)=>i).sort(()=>Math.random()-.5);
  openSheet(`<span class="tag">Task ${S.mi+1}/${M.length} · ${O[m.at].name}</span> <span class="tag ${m.type===COL?'col':''}">${m.type}</span><h2>${m.t}</h2><p>${m.q}</p><div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${m.o[i][0]}</button>`).join('')}</div><div id="fb"></div>`);

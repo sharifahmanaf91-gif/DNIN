@@ -25,14 +25,14 @@ question with feedback and a rationale. Works on phones (touch joystick) and com
 ## Pain management – tasks
 | # | Task | Location | Type |
 |---|---|---|---|
-| 1 | Pain assessment: PQRST and numerical rating scale (0–10) | Bed 3 | Independent |
-| 2 | Vital signs with pain as the fifth vital sign | Vital Signs Trolley → Bed | Independent |
-| 3 | Hand hygiene and surgical wound inspection | Sink & Basin → Bed | Independent |
-| 4 | IV Tramadol 50 mg PRN + regular paracetamol (multimodal) | Medication Trolley → Bed | Collaborative |
-| 5 | Semi-Fowler's position, knees flexed, pillow splinting | Linen Cupboard → Bed | Independent |
-| 6 | Quiet, dim, comfortable environment; cluster care | Light & Air-con Panel | Independent |
-| 7 | Deep breathing, relaxation and distraction (music) | Bedside Locker | Independent |
-| 8 | Re-evaluation, documentation, early mobilisation, escalation | Nurses' Station | Independent |
+| 1 | Assess location, duration, characteristics, aggravating/relieving factors | Bed 3 | Independent |
+| 2 | Monitor vital signs (BP, pulse, respiratory rate) | Vital Signs Trolley → Bed | Independent |
+| 3 | Assist the staff nurse to give IV Paracetamol 1 g TDS | Medication Trolley → Bed | Collaborative |
+| 4 | Comfortable position (semi-Fowler's) | Linen Cupboard → Bed | Independent |
+| 5 | Calm and comfortable environment | Light & Air-con Panel | Independent |
+| 6 | Relaxation and slow breathing techniques | Bedside Locker | Independent |
+| 7 | Document the patient's response | Nurses' Station | Independent |
+| 8 | Report abnormal findings to the doctor | Dr Lee | Independent |
 
 ## Sharing with students (free)
 **GitHub Pages:** repository **Settings → Pages → Source: Deploy from a branch → `main` / root → Save**.
