@@ -1,37 +1,37 @@
-# DNIN – Simulasi Klinikal Hyperthermia
+# DNIN – Hyperthermia Clinical Simulation
 
-Simulasi 2.5D (permainan pelayar) untuk pelajar Diploma in Nursing: intervensi kejururawatan bagi
-**Hyperthermia berhubung dengan jangkitan virus** (pesakit dewasa, Wad Perubatan 3, Katil 5).
+A 2.5D browser simulation game for Diploma in Nursing students on the nursing management of
+**Hyperthermia related to viral infection** (adult patient, Medical Ward 3, Bed 5).
 
-Pelajar menggerakkan jururawat dengan joystick / kekunci anak panah, pergi ke lokasi tugasan dan tekan
-**INTERAKSI**. Setiap tugasan ialah satu soalan keputusan klinikal dengan maklum balas dan rasional.
+Students move a nurse with the joystick or arrow keys, go to each task location and press **INTERACT**.
+Each task is a clinical decision question with feedback and a rationale.
 
-| # | Tugasan | Lokasi | Jenis |
+| # | Task | Location | Type |
 |---|---|---|---|
-| 1 | Assess menggigil, berpeluh, ketidakselesaan | Katil 5 | Independent |
-| 2 | Vital signs setiap 4 jam & dokumentasi | Troli Vital Signs → Katil | Independent |
-| 3 | Tepid sponging (air suam) untuk keselesaan | Sinki → Katil | Independent |
-| 4 | Kipas (tidak dihala terus) / rendahkan aircond | Panel Aircond | Independent |
-| 5 | Pakaian ringan, tukar linen basah | Almari Linen → Katil | Independent |
-| 6 | Paracetamol 1 g ikut preskripsi (maks 4 g/24 jam) | Troli Ubat → Katil | Kolaboratif |
-| 7 | Cecair oral 2–3 L/hari & carta I/O | Loker & Jag Air | Independent |
-| 8 | Penilaian, dokumentasi & lapor jika perlu | Kaunter Jururawat | Independent |
+| 1 | Assess for chills, rigors, diaphoresis and discomfort | Bed 5 | Independent |
+| 2 | Monitor vital signs 4-hourly and document | Vital Signs Trolley → Bed | Independent |
+| 3 | Tepid sponging for comfort (lukewarm water) | Sink & Basin → Bed | Independent |
+| 4 | Fan (not directed at patient) / lower air-con temperature | Air-con & Fan Panel | Independent |
+| 5 | Light clothing, change damp linen | Linen Cupboard → Bed | Independent |
+| 6 | Paracetamol 1 g PO as prescribed (max 4 g/24 h) | Medication Trolley → Bed | Collaborative |
+| 7 | Oral fluids 2–3 L/day and intake-output chart | Bedside Locker | Independent |
+| 8 | Evaluation, documentation and escalation | Nurses' Station | Independent |
 
-## Ciri
-- Pesakit berubah keadaan: menggigil → berpeluh → selesa; vital signs dikemas kini selepas setiap intervensi.
-- Anak panah kuning + jarak (m), peta mini, bintang (★ untuk jawapan betul cubaan pertama), Pencapaian.
-- Ringkasan akhir: nursing diagnosis, penilaian, jadual intervensi & rasional.
-- Berfungsi di telefon (joystick sentuh) dan komputer (anak panah/WASD + E/Space).
+## Features
+- The patient changes state: rigors → diaphoresis → comfortable; vital signs update after each intervention.
+- Yellow guidance arrow with distance, mini map, stars (★ for a correct first attempt) and a Progress page.
+- End-of-shift summary: nursing diagnosis, evaluation, and a table of interventions with rationales.
+- Works on phones (touch joystick) and computers (arrow keys/WASD + E/Space).
 
-## Guna / kongsi dengan pelajar (percuma)
-Satu fail sahaja: `index.html`. Tiada pemasangan.
+## Sharing with students (free)
+It is a single file, `index.html`, with nothing to install.
 
-1. **GitHub Pages:** repo **Settings → Pages → Source: Deploy from a branch → `main` / root → Save**.
-   Pautan: `https://sharifahmanaf91-gif.github.io/DNIN/`
-2. Atau buka `index.html` terus dalam Chrome.
+1. **GitHub Pages:** repository **Settings → Pages → Source: Deploy from a branch → `main` / root → Save**.
+   Link: `https://sharifahmanaf91-gif.github.io/DNIN/`
+2. Or open `index.html` directly in Chrome.
 
-## Ubah kandungan
-Semua soalan, pilihan, rasional dan nilai vital signs berada dalam senarai `M` di dalam `index.html`
-(cari `const M=[`). Setiap pilihan: `['teks', 1]` untuk betul, `['teks', 0, 'sebab salah']` untuk salah.
+## Editing the content
+All questions, options, rationales and vital sign values are in the `M` list inside `index.html`
+(search for `const M=[`). Each option is `['text', 1]` for correct or `['text', 0, 'why it is wrong']` for incorrect.
 
-> Nota: Dos dan nilai ialah contoh pengajaran. Sentiasa ikut preskripsi doktor dan protokol hospital.
+> Note: Doses and values are teaching examples. Always follow the doctor's prescription and hospital protocol.

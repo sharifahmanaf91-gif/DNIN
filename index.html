@@ -109,64 +109,64 @@ td.n{white-space:nowrap;font-weight:800}
 @media(prefers-reduced-motion:reduce){#act.ready{animation:none}}
 </style>
 
-<canvas id="cv" aria-label="Wad perubatan 2.5D"></canvas>
+<canvas id="cv" aria-label="2.5D medical ward"></canvas>
 
 <div id="top">
   <div id="hud">
     <div id="who" class="panel">
       <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#fff"/><circle cx="21" cy="24" r="11" fill="#e9b98f"/><path d="M9 22a12 12 0 0 1 24 0c-3-4-7-6-12-6s-9 2-12 6z" fill="#13385e"/><rect x="13" y="8" width="16" height="7" rx="3" fill="#fff" stroke="#1f9d82" stroke-width="2"/><circle cx="17" cy="24" r="1.6" fill="#2b2118"/><circle cx="25" cy="24" r="1.6" fill="#2b2118"/><path d="M17 29q4 3 8 0" stroke="#7a3b2e" stroke-width="1.6" fill="none"/></svg>
-      <div><b id="pname">Pelajar</b><small>Tugasan <span id="pc">0/8</span></small><div class="bar"><i id="pbar"></i></div></div>
+      <div><b id="pname">Student</b><small>Tasks <span id="pc">0/8</span></small><div class="bar"><i id="pbar"></i></div></div>
     </div>
-    <div id="stars" class="panel" aria-label="Bintang">★ <span id="sc">0</span></div>
+    <div id="stars" class="panel" aria-label="Stars">★ <span id="sc">0</span></div>
     <div id="btns">
-      <button class="tb" id="bGuide">Panduan</button>
-      <button class="tb" id="bAch">Pencapaian</button>
+      <button class="tb" id="bGuide">Guide</button>
+      <button class="tb" id="bAch">Progress</button>
       <button class="tb" id="bAudio">Audio: On</button>
-      <button class="tb" id="bReset">Ulang</button>
+      <button class="tb" id="bReset">Restart</button>
     </div>
   </div>
   <div id="row">
     <div id="mission" class="panel">
-      <div class="lbl">Tugasan semasa</div>
-      <div id="mtitle">Mula syif</div>
-      <div id="mhint">Masukkan nama anda untuk mula.</div>
-      <div id="inv">Dipegang: <b id="invv">tiada</b></div>
+      <div class="lbl">Current task</div>
+      <div id="mtitle">Start shift</div>
+      <div id="mhint">Enter your name to begin.</div>
+      <div id="inv">Holding: <b id="invv">nothing</b></div>
     </div>
     <div id="side">
-      <div class="panel" id="mmBox"><div class="lbl">Peta mini · Wad Perubatan 3</div><canvas id="mm"></canvas></div>
+      <div class="panel" id="mmBox"><div class="lbl">Mini map · Medical Ward 3</div><canvas id="mm"></canvas></div>
       <div class="panel">
-        <div class="lbl">Encik Ali, 34 tahun · Katil 5</div>
+        <div class="lbl">Mr Ali, 34 years · Bed 5</div>
         <div id="vit">
-          <div><span>Suhu</span><b id="vT">?</b></div>
-          <div><span>Nadi</span><b id="vP">?</b></div>
+          <div><span>Temp</span><b id="vT">?</b></div>
+          <div><span>Pulse</span><b id="vP">?</b></div>
           <div><span>RR</span><b id="vR">?</b></div>
           <div><span>BP</span><b id="vB">?</b></div>
           <div><span>SpO₂</span><b id="vO">?</b></div>
         </div>
-        <div id="skin">Menggigil, kulit panas</div>
+        <div id="skin">Rigors, hot skin</div>
       </div>
     </div>
   </div>
 </div>
 
 <div id="joy" aria-label="Joystick"><div id="knob"></div></div>
-<button id="act" aria-label="Interaksi">INTERAKSI</button>
+<button id="act" aria-label="Interact">INTERACT</button>
 <div id="toast" hidden></div>
 
 <div class="ov" id="start">
   <div class="sheet">
-    <span class="tag">DNPN · Simulasi Klinikal</span>
-    <h1>Simulasi Hyperthermia</h1>
+    <span class="tag">Diploma in Nursing · Clinical Simulation</span>
+    <h1>Hyperthermia Simulation</h1>
     <div class="case">
-      <b>Kes:</b> Encik Ali, 34 tahun, dimasukkan ke Wad Perubatan 3 (Katil 5) dengan demam akibat <b>jangkitan virus</b> sejak 2 hari.<br>
-      <b>Nursing diagnosis (NANDA-I):</b> Hyperthermia berhubung dengan jangkitan virus.<br>
-      <b>Matlamat:</b> Suhu kembali normal (36.5–37.5 °C) dan tiada tanda dehidrasi dalam 24–48 jam.
+      <b>Case:</b> Mr Ali, 34 years old, was admitted to Medical Ward 3 (Bed 5) with a 2-day history of fever due to a <b>viral infection</b>.<br>
+      <b>Nursing diagnosis (NANDA-I):</b> Hyperthermia related to viral infection.<br>
+      <b>Expected outcome:</b> Body temperature returns to normal (36.5–37.5 °C) with no signs of dehydration within 24–48 hours.
     </div>
-    <p>Anda jururawat bertugas. Ikut anak panah kuning, pergi ke setiap lokasi dan tekan <b>INTERAKSI</b>. Jawab betul pada cubaan pertama untuk dapat ★.</p>
+    <p>You are the nurse on duty. Follow the yellow arrow to each location and press <b>INTERACT</b>. Answer correctly on the first attempt to earn a ★.</p>
     <form id="sform">
-      <label for="nameIn">Nama pelajar</label>
-      <input id="nameIn" maxlength="24" placeholder="Contoh: Aisyah" autocomplete="off">
-      <button class="go" type="submit">Mula syif</button>
+      <label for="nameIn">Student name</label>
+      <input id="nameIn" maxlength="24" placeholder="e.g. Aisyah" autocomplete="off">
+      <button class="go" type="submit">Start shift</button>
     </form>
   </div>
 </div>
@@ -179,66 +179,66 @@ const $=s=>document.querySelector(s);
 const cv=$('#cv'),cx=cv.getContext('2d'),mm=$('#mm'),mx=mm.getContext('2d');
 const WW=1100,WH=780,FLOOR=112;
 const OBJ=[
- {id:'bed',name:'Katil 5',x:470,y:290,w:160,h:250,z:34,info:'Encik Ali sedang berehat.'},
- {id:'monitor',name:'Troli Vital Signs',x:666,y:300,w:62,h:56,z:96,info:'Termometer, BP set dan pulse oximeter.'},
- {id:'locker',name:'Loker & Jag Air',x:666,y:452,w:66,h:60,z:52,info:'Jag air, cawan dan carta intake-output.'},
- {id:'sink',name:'Sinki & Besen',x:170,y:118,w:132,h:58,z:66,info:'Besen, tuala kecil dan air paip panas/sejuk.'},
- {id:'ac',name:'Panel Aircond & Kipas',x:850,y:116,w:100,h:40,z:0,nc:1,info:'Suis kipas dan suhu aircond.'},
- {id:'cupboard',name:'Almari Linen',x:30,y:330,w:84,h:170,z:120,info:'Baju pesakit, cadar dan selimut nipis.'},
- {id:'meds',name:'Troli Ubat',x:900,y:440,w:122,h:70,z:74,info:'Carta ubat dan ubat-ubatan wad.'},
- {id:'station',name:'Kaunter Jururawat',x:170,y:620,w:290,h:80,z:66,info:'Rekod jururawat dan carta pemerhatian.'},
- {id:'fan',name:'Kipas',x:392,y:318,w:36,h:30,z:0,deco:1}
+ {id:'bed',name:'Bed 5',x:470,y:290,w:160,h:250,z:34,info:'Mr Ali is resting in bed.'},
+ {id:'monitor',name:'Vital Signs Trolley',x:666,y:300,w:62,h:56,z:96,info:'Thermometer, sphygmomanometer and pulse oximeter.'},
+ {id:'locker',name:'Bedside Locker',x:666,y:452,w:66,h:60,z:52,info:'Water jug, cup and fluid balance (intake-output) chart.'},
+ {id:'sink',name:'Sink & Basin',x:170,y:118,w:132,h:58,z:66,info:'Basin, face cloths and hot/cold tap water.'},
+ {id:'ac',name:'Air-con & Fan Panel',x:850,y:116,w:100,h:40,z:0,nc:1,info:'Fan switch and air-conditioner temperature control.'},
+ {id:'cupboard',name:'Linen Cupboard',x:30,y:330,w:84,h:170,z:120,info:'Patient gowns, bed sheets and light blankets.'},
+ {id:'meds',name:'Medication Trolley',x:900,y:440,w:122,h:70,z:74,info:'Drug chart and ward medications.'},
+ {id:'station',name:"Nurses' Station",x:170,y:620,w:290,h:80,z:66,info:'Nursing notes and observation charts.'},
+ {id:'fan',name:'Fan',x:392,y:318,w:36,h:30,z:0,deco:1}
 ];
 const O=Object.fromEntries(OBJ.map(o=>[o.id,o]));
-const IND='Intervensi kejururawatan (independent)',COL='Kolaboratif (ikut preskripsi doktor)';
+const IND='Independent nursing intervention',COL='Collaborative intervention (as prescribed)';
 const M=[
- {at:'bed',t:'Assess pesakit',type:IND,
-  q:'Encik Ali menggigil, berselimut dan berkata "sejuk". Kulitnya panas apabila disentuh. Apa maksud tanda ini?',
-  o:[['Suhu badan sedang naik: set point hipotalamus meningkat',1],['Demam sedang turun dan pesakit hampir pulih',0,'Demam yang turun biasanya ditandai dengan berpeluh, bukan menggigil.'],['Pesakit hipotermia, perlu heater dan selimut tebal',0,'Kulit panas dengan jangkitan virus menunjukkan hyperthermia, bukan hipotermia.']],
-  r:'Menggigil dan rasa sejuk menunjukkan fasa suhu naik (chill phase), manakala berpeluh menunjukkan demam mula turun (defervescence). Fasa ini menentukan intervensi: semasa menggigil, jangan sponge atau pasang kipas; beri selimut nipis sehingga menggigil berhenti.',
-  short:'Assess menggigil, berpeluh dan ketidakselesaan',done(){S.ps='chill2'}},
- {at:'monitor',then:'bed',item:'Set vital signs',t:'Ambil vital signs',type:IND,
-  q:'Anda ambil set vital signs. Berapa kerap vital signs patut dipantau untuk pesakit demam ini?',
-  o:[['Setiap 4 jam, dan lebih kerap jika suhu ≥38.5 °C',1],['Sekali sehari semasa round doktor',0,'Terlalu jarang. Perubahan suhu, nadi dan pernafasan boleh berlaku dalam beberapa jam.'],['Hanya apabila pesakit mengadu',0,'Pesakit tidak selalu mengadu. Pemantauan mesti berjadual.']],
-  r:'Demam meningkatkan kadar metabolisma, jadi nadi dan pernafasan turut meningkat. Pemantauan berkala dan dokumentasi mengesan deterioration awal (contohnya dehidrasi atau sepsis) supaya tindakan segera dapat diambil.',
-  deliver:'Vital signs: T 39.2 °C, P 112/min, RR 24/min, BP 118/76 mmHg, SpO₂ 97%. Direkod dalam carta.',
-  short:'Pantau vital signs setiap 4 jam & dokumentasi',
-  done(){S.vit={T:39.2,P:112,R:24,B:'118/76',O:97};later(()=>{S.ps='sweat';ui();toast('30 minit kemudian… Encik Ali berhenti menggigil. Kini dia berpeluh dan rasa panas.')},2600)}},
- {at:'sink',then:'bed',item:'Besen air & tuala kecil',t:'Tepid sponging',type:IND,
-  q:'Encik Ali berpeluh dan berkata "panas sangat". Untuk keselesaan, anda sediakan tepid sponging. Pilih air yang betul:',
-  o:[['Air suam-suam kuku (tepid); lap muka, ketiak dan lipat paha',1],['Air ais supaya suhu cepat turun',0,'Air sejuk menyebabkan vasokonstriksi dan menggigil, yang menghasilkan lebih banyak haba.'],['Air dicampur alkohol',0,'Alkohol boleh diserap melalui kulit dan mencetuskan menggigil. Tidak disyorkan.']],
-  r:'Air suam-suam kuku menyingkirkan haba melalui evaporation dan conduction tanpa mencetuskan menggigil. Kesannya sementara, jadi tepid sponging ialah langkah keselesaan, bukan rawatan utama. Berhenti jika pesakit mula menggigil.',
-  deliver:'Tepid sponging selesai. Encik Ali rasa lebih selesa.',
-  short:'Tepid sponging (air suam) hanya untuk keselesaan',done(){S.vit.T=39.0;S.vit.P=108}},
- {at:'ac',t:'Persekitaran sejuk',type:IND,
-  q:'Bilik terasa panas dan pengudaraan kurang. Tindakan terbaik?',
-  o:[['Hidupkan kipas (tidak dihala terus ke pesakit) dan rendahkan suhu aircond',1],['Halakan kipas laju terus ke muka pesakit',0,'Aliran angin terus boleh mencetuskan menggigil dan membuat pesakit tidak selesa.'],['Tutup kipas dan tingkap supaya pesakit tidak masuk angin',0,'Bilik panas dan tertutup menghalang kehilangan haba.']],
-  r:'Udara sejuk yang bergerak menyingkirkan haba dari kulit melalui convection. Elakkan aliran angin terus ke pesakit kerana boleh menyebabkan menggigil.',
-  short:'Kipas (tidak dihala terus) / rendahkan suhu aircond',done(){S.fan=true;S.vit.T=38.9;toast('Kipas dihidupkan dan aircond diturunkan ke 24 °C.')}},
- {at:'cupboard',then:'bed',item:'Baju kapas & cadar',t:'Pakaian ringan',type:IND,
-  q:'Baju dan cadar Encik Ali basah dengan peluh. Pilih dari almari linen:',
-  o:[['Baju kapas yang nipis dan longgar, serta cadar kering',1],['Baju sejuk tebal dan dua helai selimut',0,'Pakaian tebal memerangkap haba dan menghalang kehilangan haba.'],['Tidak perlu tukar, biarkan kering sendiri',0,'Linen basah tidak selesa dan boleh menjejaskan integriti kulit.']],
-  r:'Pakaian ringan membolehkan haba hilang melalui radiation dan evaporation. Menukar linen basah memastikan keselesaan dan melindungi kulit. Jika pesakit menggigil semula, beri selimut nipis sehingga menggigil berhenti.',
-  deliver:'Baju dan cadar ditukar. Encik Ali kini memakai baju kapas yang nipis.',
-  short:'Pakaian ringan, buang pakaian berlebihan, tukar linen basah',done(){S.ps='cool';S.vit.T=38.8}},
- {at:'meds',then:'bed',item:'Tab. Paracetamol 1 g',t:'Beri antipyretic',type:COL,
-  q:'Preskripsi doktor: Tab. Paracetamol 1 g PO, 6 jam sekali jika perlu (PRN) untuk demam. Sebelum memberi ubat, mana yang betul?',
-  o:[['1 g setiap 4–6 jam, maksimum 4 g/24 jam; semak alahan, prinsip "rights" pemberian ubat dan masa dos terakhir',1],['1 g setiap 2 jam sehingga demam kebah',0,'Kekerapan ini melebihi dos maksimum harian dan berisiko kerosakan hati (hepatotoxicity).'],['2 g sekali gus supaya cepat kebah',0,'Dos ini melebihi preskripsi. Jururawat tidak boleh menukar dos tanpa arahan doktor.']],
-  r:'Paracetamol menghalang penghasilan prostaglandin E₂ di hipotalamus, lalu menurunkan semula set point dan suhu badan. Ini intervensi kolaboratif: diberi mengikut preskripsi doktor, dan suhu dinilai semula 30–60 minit selepas pemberian.',
-  deliver:'Paracetamol 1 g diberi dan direkod dalam carta ubat. Nilai semula suhu dalam 30–60 minit.',
-  short:'Beri paracetamol 1 g ikut preskripsi (maks 4 g/24 jam)',done(){}},
- {at:'locker',t:'Pengambilan cecair',type:IND,
-  q:'Encik Ali berpeluh banyak dan bibirnya kering. Tindakan anda?',
-  o:[['Galakkan minum 2–3 L/hari (jika tiada kontraindikasi) dan catat intake-output',1],['Hadkan minum supaya pesakit tidak kerap ke tandas',0,'Pesakit demam kehilangan cecair. Menghadkan minum meningkatkan risiko dehidrasi.'],['Beri air hanya apabila pesakit meminta',0,'Pesakit yang lemah mungkin tidak meminta. Galakkan minum secara aktif.']],
-  r:'Demam meningkatkan insensible fluid loss melalui peluh dan pernafasan yang laju. Cecair yang mencukupi mencegah dehidrasi, dan carta intake-output menilai status hidrasi. Berhati-hati pada pesakit dengan kegagalan jantung atau buah pinggang.',
-  short:'Galakkan cecair oral 2–3 L/hari & carta I/O',done(){toast('Encik Ali minum 400 mL air. Direkod dalam carta intake-output.')}},
- {at:'station',t:'Penilaian & dokumentasi',type:IND,
-  q:'60 minit selepas paracetamol: T 37.6 °C, P 92/min, RR 20/min, BP 116/74 mmHg. Encik Ali selesa dan sudah minum 400 mL. Tindakan seterusnya?',
-  o:[['Dokumentasi, teruskan pemantauan setiap 4 jam, dan lapor kepada doktor jika suhu ≥38.5 °C atau ada tanda bahaya',1],['Beri paracetamol sekali lagi supaya suhu cepat normal',0,'Dos seterusnya hanya selepas 4–6 jam dan jika perlu sahaja.'],['Hentikan pemantauan kerana demam sudah kebah',0,'Demam akibat jangkitan virus boleh naik semula. Pemantauan mesti diteruskan.']],
-  r:'Penilaian menunjukkan sama ada matlamat tercapai (suhu 36.5–37.5 °C, tiada dehidrasi). Dokumentasi memastikan kesinambungan penjagaan, dan eskalasi awal kepada doktor mengesan komplikasi seperti dehidrasi atau sepsis.',
-  short:'Nilai semula, dokumentasi & lapor jika perlu',done(){S.vit={T:37.6,P:92,R:20,B:'116/74',O:98};S.ps='ok'}}
+ {at:'bed',t:'Assess the patient',type:IND,
+  q:'Mr Ali is shivering under a thick blanket and says he feels cold. His skin is hot to touch. What do these signs indicate?',
+  o:[['Body temperature is rising: the hypothalamic set point has been raised',1],['The fever is subsiding and the patient is recovering',0,'A falling temperature (defervescence) is shown by diaphoresis (sweating), not rigors.'],['The patient is hypothermic and needs a heater and thick blankets',0,'Hot skin with a viral infection indicates hyperthermia (pyrexia), not hypothermia.']],
+  r:'Chills and rigors indicate the chill phase, when the hypothalamic set point rises and the body produces and conserves heat. Diaphoresis indicates defervescence, when the set point falls. The phase guides the intervention: during rigors, do not sponge or use a fan; give a light blanket until shivering stops.',
+  short:'Assess for chills, rigors, diaphoresis and general discomfort',done(){S.ps='chill2'}},
+ {at:'monitor',then:'bed',item:'Vital signs equipment',t:'Monitor vital signs',type:IND,
+  q:'You collect the vital signs equipment. How often should this febrile patient\'s vital signs be monitored?',
+  o:[['4-hourly, and more frequently if temperature is ≥38.5 °C',1],['Once daily during the doctor\'s ward round',0,'Too infrequent. Temperature, pulse and respiration can change within a few hours.'],['Only when the patient complains',0,'Patients do not always report deterioration. Monitoring must be scheduled.']],
+  r:'Fever increases the metabolic rate, causing tachycardia and tachypnoea. Regular monitoring and documentation detect early deterioration (e.g., dehydration or sepsis) so that prompt action can be taken.',
+  deliver:'Vital signs: T 39.2 °C, P 112/min, RR 24/min, BP 118/76 mmHg, SpO₂ 97% on room air. Recorded on the observation chart.',
+  short:'Monitor vital signs 4-hourly and document',
+  done(){S.vit={T:39.2,P:112,R:24,B:'118/76',O:97};later(()=>{S.ps='sweat';ui();toast('30 minutes later… Mr Ali has stopped shivering. He is now diaphoretic and feels hot.')},2600)}},
+ {at:'sink',then:'bed',item:'Basin & face cloths',t:'Tepid sponging',type:IND,
+  q:'Mr Ali is diaphoretic and says he feels very hot. You prepare tepid sponging for comfort. Choose the correct water:',
+  o:[['Tepid (lukewarm) water; sponge the face, axillae and groin',1],['Ice-cold water to reduce the temperature quickly',0,'Cold water causes peripheral vasoconstriction and shivering, which increases heat production.'],['Water mixed with alcohol',0,'Alcohol can be absorbed through the skin and may trigger shivering. It is not recommended.']],
+  r:'Tepid water removes heat by evaporation and conduction without triggering shivering. The effect is temporary, so tepid sponging is a comfort measure, not the main treatment. Stop if the patient starts to shiver.',
+  deliver:'Tepid sponging completed. Mr Ali reports feeling more comfortable.',
+  short:'Tepid sponging for comfort only (lukewarm water)',done(){S.vit.T=39.0;S.vit.P=108}},
+ {at:'ac',t:'Cool environment',type:IND,
+  q:'The room is warm and poorly ventilated. What is the best action?',
+  o:[['Switch on the fan (not directed at the patient) and lower the air-conditioner temperature',1],['Direct the fan at full speed onto the patient\'s face',0,'Direct airflow can trigger shivering and makes the patient uncomfortable.'],['Switch off the fan and close the windows so the patient does not catch a chill',0,'A warm, closed room prevents heat loss.']],
+  r:'Moving cool air removes heat from the skin by convection. Avoid directing airflow straight at the patient, as it may cause shivering.',
+  short:'Fan (not directed at patient) / lower air-con temperature',done(){S.fan=true;S.vit.T=38.9;toast('Fan switched on and air-conditioner lowered to 24 °C.')}},
+ {at:'cupboard',then:'bed',item:'Cotton gown & sheets',t:'Light clothing',type:IND,
+  q:'Mr Ali\'s clothes and bed sheets are damp with sweat. Choose from the linen cupboard:',
+  o:[['A light, loose cotton gown and dry bed sheets',1],['A thick sweater and two blankets',0,'Heavy clothing traps heat and prevents heat loss.'],['No change needed; let them dry on their own',0,'Damp linen is uncomfortable and can impair skin integrity.']],
+  r:'Light clothing allows heat loss by radiation and evaporation. Changing damp linen promotes comfort and protects skin integrity. If the patient shivers again, give a light blanket until shivering stops.',
+  deliver:'Gown and bed linen changed. Mr Ali is now wearing a light cotton gown.',
+  short:'Light clothing, remove excess clothing, change damp linen',done(){S.ps='cool';S.vit.T=38.8}},
+ {at:'meds',then:'bed',item:'Tab. Paracetamol 1 g',t:'Administer antipyretic',type:COL,
+  q:'Doctor\'s order: Tab. Paracetamol 1 g PO 6-hourly PRN for fever. Before administering, which is correct?',
+  o:[['1 g 4–6-hourly, maximum 4 g in 24 hours; check allergies, the rights of medication administration and the time of the last dose',1],['1 g 2-hourly until the fever settles',0,'This frequency exceeds the maximum daily dose and risks hepatotoxicity.'],['2 g stat so the fever settles faster',0,'This exceeds the prescribed dose. A nurse must not change a dose without a doctor\'s order.']],
+  r:'Paracetamol inhibits prostaglandin E₂ synthesis in the hypothalamus, lowering the set point and therefore body temperature. This is a collaborative intervention: give it as prescribed and reassess the temperature 30–60 minutes after administration.',
+  deliver:'Paracetamol 1 g PO given and signed on the drug chart. Reassess temperature in 30–60 minutes.',
+  short:'Administer paracetamol 1 g PO as prescribed (max 4 g/24 h)',done(){}},
+ {at:'locker',t:'Oral fluid intake',type:IND,
+  q:'Mr Ali is sweating profusely and his lips are dry. What is your action?',
+  o:[['Encourage oral fluids of 2–3 L/day (unless contraindicated) and maintain an intake-output chart',1],['Restrict fluids so he does not need the toilet often',0,'Febrile patients lose fluid. Restricting intake increases the risk of dehydration.'],['Give water only when the patient asks',0,'A weak patient may not ask. Encourage fluids actively.']],
+  r:'Fever increases insensible fluid loss through diaphoresis and tachypnoea. Adequate fluids prevent dehydration, and the intake-output chart evaluates hydration status. Use caution in patients with heart failure or renal impairment.',
+  short:'Encourage oral fluids 2–3 L/day & intake-output chart',done(){toast('Mr Ali drank 400 mL of water. Recorded on the intake-output chart.')}},
+ {at:'station',t:'Evaluation & documentation',type:IND,
+  q:'60 minutes after paracetamol: T 37.6 °C, P 92/min, RR 20/min, BP 116/74 mmHg. Mr Ali is comfortable and has drunk 400 mL. What is the next action?',
+  o:[['Document, continue 4-hourly monitoring, and report to the doctor if temperature is ≥38.5 °C or warning signs appear',1],['Give another dose of paracetamol so the temperature normalises faster',0,'The next dose is due only after 4–6 hours, and only if needed.'],['Stop monitoring because the fever has settled',0,'Fever from a viral infection can recur. Monitoring must continue.']],
+  r:'Evaluation shows whether the expected outcome is met (temperature 36.5–37.5 °C, no signs of dehydration). Documentation ensures continuity of care, and early escalation to the doctor detects complications such as dehydration or sepsis.',
+  short:'Re-evaluate, document & escalate if needed',done(){S.vit={T:37.6,P:92,R:20,B:'116/74',O:98};S.ps='ok'}}
 ];
-const FRESH=()=>({name:'Pelajar',started:false,mi:0,stage:0,stars:0,first:true,inv:null,t0:0,secs:0,got:[],px:300,py:700,ps:'chill',vit:null,fan:false,audio:true});
+const FRESH=()=>({name:'Student',started:false,mi:0,stage:0,stars:0,first:true,inv:null,t0:0,secs:0,got:[],px:300,py:700,ps:'chill',vit:null,fan:false,audio:true});
 let S=FRESH();
 let keys={},joy={x:0,y:0},modal=false,near=null,cw=1,ch=1,dpr=1,zoom=1,camX=0,camY=0,t=0,face=1,walk=0,timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
@@ -318,7 +318,7 @@ function drawRoom(){
  cx.fillStyle='#8fb8b1';cx.fillRect(0,FLOOR-8,WW,8);
  for(const wx of[430,610]){rr(wx,18,150,72,6,'#fff');const s=cx.createLinearGradient(0,22,0,86);s.addColorStop(0,'#8ecdf0');s.addColorStop(1,'#d8f0fb');rr(wx+6,24,138,60,4,s);cx.fillStyle='#fff';cx.fillRect(wx+73,24,4,60);ell(wx+40,70,26,9,'#fff');ell(wx+110,62,20,7,'rgba(255,255,255,.8)')}
  circ(1030,52,22,'#fff');cx.strokeStyle='#13385e';cx.lineWidth=3;cx.beginPath();cx.arc(1030,52,22,0,Math.PI*2);cx.stroke();cx.beginPath();cx.moveTo(1030,52);cx.lineTo(1030,38);cx.moveTo(1030,52);cx.lineTo(1040,56);cx.stroke();
- rr(330,20,70,40,6,'#1f9d82');cx.fillStyle='#fff';cx.font='800 14px Nunito,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('WAD 3',365,40);
+ rr(322,20,86,40,6,'#1f9d82');cx.fillStyle='#fff';cx.font='800 14px Nunito,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('WARD 3',365,40);
  cx.fillStyle='#9cc0ba';cx.fillRect(0,FLOOR,10,WH);cx.fillRect(WW-10,FLOOR,10,WH);cx.fillRect(0,WH-10,WW,10);
  const T=tgt();if(T&&S.started){const p=.5+.5*Math.sin(t*5);cx.strokeStyle=`rgba(255,183,3,${.5+p*.5})`;cx.lineWidth=4;cx.setLineDash([10,8]);cx.beginPath();cx.ellipse(T.x+T.w/2,T.y+T.h/2,T.w/2+24+p*6,T.h/2+18+p*4,0,0,Math.PI*2);cx.stroke();cx.setLineDash([])}
 }
@@ -354,13 +354,13 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;
  requestAnimationFrame(loop)}
 
 function ui(){$('#pname').textContent=S.name;$('#pc').textContent=`${S.mi}/${M.length}`;$('#pbar').style.width=(S.mi/M.length*100)+'%';$('#sc').textContent=S.stars;
- const m=M[S.mi];if(!S.started){$('#mtitle').textContent='Mula syif';$('#mhint').textContent='Masukkan nama anda untuk mula.'}
- else if(!m){$('#mtitle').textContent='Semua tugasan selesai';$('#mhint').textContent='Tekan Pencapaian untuk ringkasan, atau Ulang untuk main semula.'}
- else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Bawa ${m.item} ke ${O[m.then].name}.`:`Pergi ke ${O[m.at].name} dan tekan INTERAKSI.`}
- $('#invv').textContent=S.inv||'tiada';$('#inv').hidden=!S.inv;
+ const m=M[S.mi];if(!S.started){$('#mtitle').textContent='Start shift';$('#mhint').textContent='Enter your name to begin.'}
+ else if(!m){$('#mtitle').textContent='All tasks completed';$('#mhint').textContent='Press Progress for the summary, or Restart to play again.'}
+ else{$('#mtitle').textContent=`${S.mi+1}. ${m.t}`;$('#mhint').textContent=S.stage?`Take the ${m.item} to ${O[m.then].name}.`:`Go to the ${O[m.at].name} and press INTERACT.`}
+ $('#invv').textContent=S.inv||'nothing';$('#inv').hidden=!S.inv;
  const v=S.vit;$('#vT').textContent=v?v.T.toFixed(1)+'°':'?';$('#vP').textContent=v?v.P:'?';$('#vR').textContent=v?v.R:'?';$('#vB').textContent=v?v.B:'?';$('#vO').textContent=v?v.O+'%':'?';
  $('#vT').style.color=v?(v.T>=38?'#ff8a93':v.T>37.5?'#ffd166':'#7ee2b8'):'';
- $('#skin').textContent={chill:'Menggigil, berselimut tebal, kulit panas',chill2:'Masih menggigil sedikit, selimut nipis',sweat:'Berpeluh, muka merah, rasa panas',cool:'Berpeluh sedikit, lebih selesa',ok:'Selesa, tidak berpeluh'}[S.ps];
+ $('#skin').textContent={chill:'Rigors, under a thick blanket, hot skin',chill2:'Mild shivering, light blanket',sweat:'Diaphoretic, flushed face, feels hot',cool:'Slightly diaphoretic, more comfortable',ok:'Comfortable, skin dry'}[S.ps];
  $('#bAudio').textContent='Audio: '+(S.audio?'On':'Off')}
 
 let tt=null;function toast(s){const e=$('#toast');e.textContent=s;e.hidden=false;e.style.top=((innerWidth>700?$('#hud'):$('#top')).getBoundingClientRect().bottom+10)+'px';clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3800)}
@@ -372,36 +372,36 @@ function closeSheet(){$('#modal').hidden=true;modal=false}
 
 function interact(){if(!S.started||modal||!near)return;const m=M[S.mi];
  if(!m){toast(`${near.name}: ${near.info}`);return}
- const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Tugasan sekarang di ${T.name}.`);beep(330,.1);return}
+ const T=tgt();if(near.id!==T.id){toast(`${near.name}: ${near.info} Current task is at the ${T.name}.`);beep(330,.1);return}
  if(S.stage===1){S.inv=null;toast(m.deliver);good();complete(m);return}
  const order=m.o.map((_,i)=>i).sort(()=>Math.random()-.5);
- openSheet(`<span class="tag">Tugasan ${S.mi+1}/${M.length} · ${O[m.at].name}</span> <span class="tag ${m.type===COL?'col':''}">${m.type}</span><h2>${m.t}</h2><p>${m.q}</p><div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${m.o[i][0]}</button>`).join('')}</div><div id="fb"></div>`);
+ openSheet(`<span class="tag">Task ${S.mi+1}/${M.length} · ${O[m.at].name}</span> <span class="tag ${m.type===COL?'col':''}">${m.type}</span><h2>${m.t}</h2><p>${m.q}</p><div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${m.o[i][0]}</button>`).join('')}</div><div id="fb"></div>`);
  $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const op=m.o[+b.dataset.i];
   if(op[1]){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);const st=S.first;if(st)S.stars++;good();
-   $('#fb').innerHTML=`<div class="fb ok"><b>Betul${st?' · +1 ★':''}</b><b>Rasional</b>${m.r}</div><button class="go" id="cont">${m.then?'Ambil '+m.item:'Teruskan'}</button>`;ui();
-   $('#cont').onclick=()=>{closeSheet();S.got[S.mi]=st;if(m.then){S.stage=1;S.inv=m.item;ui();toast(`${m.item} diambil. Bawa ke ${O[m.then].name}.`)}else complete(m)}}
-  else{b.classList.add('bad');b.disabled=true;S.first=false;bad();$('#fb').innerHTML=`<div class="fb bad"><b>Kurang tepat</b>${op[2]} Cuba lagi.</div>`}}}
+   $('#fb').innerHTML=`<div class="fb ok"><b>Correct${st?' · +1 ★':''}</b><b>Rationale</b>${m.r}</div><button class="go" id="cont">${m.then?'Collect '+m.item:'Continue'}</button>`;ui();
+   $('#cont').onclick=()=>{closeSheet();S.got[S.mi]=st;if(m.then){S.stage=1;S.inv=m.item;ui();toast(`${m.item} collected. Take it to ${O[m.then].name}.`)}else complete(m)}}
+  else{b.classList.add('bad');b.disabled=true;S.first=false;bad();$('#fb').innerHTML=`<div class="fb bad"><b>Not quite</b>${op[2]} Try again.</div>`}}}
 
 function complete(m){m.done&&m.done();S.mi++;S.stage=0;S.inv=null;S.first=true;ui();try{const b=+localStorage.getItem('hyperBest')||0;if(S.mi===M.length&&S.stars>b)localStorage.setItem('hyperBest',S.stars)}catch(e){}
  if(S.mi===M.length)later(showEnd,1400)}
 
-function summaryRows(){return M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Intervensi">${m.short}</td><td data-l="Jenis">${m.type===COL?'Kolaboratif':'Independent'}</td><td data-l="Rasional">${m.r}</td></tr>`).join('')}
+function summaryRows(){return M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Intervention">${m.short}</td><td data-l="Type">${m.type===COL?'Collaborative':'Independent'}</td><td data-l="Rationale">${m.r}</td></tr>`).join('')}
 function fmt(s){return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
-function showEnd(){openSheet(`<span class="tag">Syif selesai</span><h2 id="endH"></h2><p><span class="big">★ ${S.stars}/${M.length}</span> &nbsp; Masa: ${fmt(S.secs)}</p>
- <div class="case"><b>Nursing diagnosis:</b> Hyperthermia berhubung dengan jangkitan virus, dibuktikan oleh suhu 39.2 °C, takikardia (112/min) dan takipnea (24/min).<br><b>Penilaian:</b> Selepas intervensi, suhu turun ke 37.6 °C, nadi 92/min, RR 20/min dan pesakit minum dengan baik. Matlamat hampir tercapai; teruskan pemantauan setiap 4 jam.</div>
- <h2>Ringkasan intervensi & rasional</h2><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Intervensi</th><th>Jenis</th><th>Rasional</th></tr></thead><tbody>${summaryRows()}</tbody></table></div>
- <button class="go" id="again">Main semula</button> <button class="go alt" id="roam">Terus meneroka</button>`);
- $('#endH').textContent=`Tahniah, ${S.name}!`;$('#again').onclick=()=>{closeSheet();reset()};$('#roam').onclick=closeSheet}
+function showEnd(){openSheet(`<span class="tag">Shift completed</span><h2 id="endH"></h2><p><span class="big">★ ${S.stars}/${M.length}</span> &nbsp; Time: ${fmt(S.secs)}</p>
+ <div class="case"><b>Nursing diagnosis:</b> Hyperthermia related to viral infection, as evidenced by temperature 39.2 °C, tachycardia (112/min) and tachypnoea (24/min).<br><b>Evaluation:</b> After the interventions, temperature fell to 37.6 °C, pulse 92/min and RR 20/min, and the patient is taking oral fluids well. The outcome is partially met; continue 4-hourly monitoring.</div>
+ <h2>Summary of interventions & rationales</h2><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Intervention</th><th>Type</th><th>Rationale</th></tr></thead><tbody>${summaryRows()}</tbody></table></div>
+ <button class="go" id="again">Play again</button> <button class="go alt" id="roam">Keep exploring</button>`);
+ $('#endH').textContent=`Well done, ${S.name}!`;$('#again').onclick=()=>{closeSheet();reset()};$('#roam').onclick=closeSheet}
 
-function reset(){timers.forEach(clearTimeout);timers=[];const n=S.name,a=S.audio;S=FRESH();S.name=n;S.audio=a;S.started=true;S.t0=Date.now();ui();toast('Syif bermula. Ikut anak panah kuning ke Katil 5.')}
+function reset(){timers.forEach(clearTimeout);timers=[];const n=S.name,a=S.audio;S=FRESH();S.name=n;S.audio=a;S.started=true;S.t0=Date.now();ui();toast('Shift started. Follow the yellow arrow to Bed 5.')}
 
-$('#sform').onsubmit=e=>{e.preventDefault();S.name=($('#nameIn').value.trim()||'Pelajar').slice(0,24);S.started=true;S.t0=Date.now();$('#start').hidden=true;ui();beep(520);toast('Syif bermula. Ikut anak panah kuning ke Katil 5.')};
+$('#sform').onsubmit=e=>{e.preventDefault();S.name=($('#nameIn').value.trim()||'Student').slice(0,24);S.started=true;S.t0=Date.now();$('#start').hidden=true;ui();beep(520);toast('Shift started. Follow the yellow arrow to Bed 5.')};
 $('#act').onclick=interact;
 $('#bReset').onclick=()=>{if(S.started)reset()};
 $('#bAudio').onclick=()=>{S.audio=!S.audio;ui();beep(600)};
-$('#bGuide').onclick=()=>openSheet(`<span class="tag">Panduan</span><h2>Cara bermain</h2><ul><li><b>Bergerak:</b> joystick (kiri bawah), atau kekunci anak panah / WASD.</li><li><b>Interaksi:</b> butang INTERAKSI, atau kekunci E / Space, apabila dekat dengan objek.</li><li>Ikut <b>anak panah kuning</b> dan bulatan berkelip ke lokasi tugasan.</li><li>Sesetengah tugasan perlu <b>ambil barang</b> dahulu, kemudian bawa ke Katil 5.</li><li>Jawapan betul pada cubaan pertama = <b>+1 ★</b>. Baca rasional setiap intervensi.</li></ul><div class="case"><b>Nota klinikal:</b> Simulasi ini untuk pesakit dewasa. Dos dan nilai adalah contoh pengajaran; sentiasa ikut preskripsi doktor dan protokol hospital.</div><button class="go" id="ok1">Faham</button>`)||($('#ok1').onclick=closeSheet);
+$('#bGuide').onclick=()=>openSheet(`<span class="tag">Guide</span><h2>How to play</h2><ul><li><b>Move:</b> joystick (bottom left), or arrow keys / WASD.</li><li><b>Interact:</b> the INTERACT button, or the E / Space key, when you are close to an object.</li><li>Follow the <b>yellow arrow</b> and the flashing circle to each task location.</li><li>Some tasks require you to <b>collect an item</b> first, then take it to Bed 5.</li><li>A correct answer on the first attempt = <b>+1 ★</b>. Read the rationale for every intervention.</li></ul><div class="case"><b>Clinical note:</b> This simulation is for an adult patient. Doses and values are teaching examples; always follow the doctor's prescription and hospital protocol.</div><button class="go" id="ok1">Got it</button>`)||($('#ok1').onclick=closeSheet);
 $('#bAch').onclick=()=>{let best=0;try{best=+localStorage.getItem('hyperBest')||0}catch(e){}
- openSheet(`<span class="tag">Pencapaian</span><h2>Kemajuan syif</h2><p>★ ${S.stars} · Tugasan ${S.mi}/${M.length} · Rekod terbaik peranti ini: ★ ${best}</p><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Tugasan</th><th>Status</th></tr></thead><tbody>${M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Tugasan">${m.t}</td><td data-l="Status">${i<S.mi?(S.got[i]?'Selesai ★':'Selesai'):i===S.mi?'Sedang dibuat':'Belum'}</td></tr>`).join('')}</tbody></table></div>${S.mi===M.length?'<button class="go" id="sum">Lihat ringkasan & rasional</button> ':''}<button class="go alt" id="ok2">Tutup</button>`);
+ openSheet(`<span class="tag">Progress</span><h2>Shift progress</h2><p>★ ${S.stars} · Tasks ${S.mi}/${M.length} · Best on this device: ★ ${best}</p><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Task</th><th>Status</th></tr></thead><tbody>${M.map((m,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Task">${m.t}</td><td data-l="Status">${i<S.mi?(S.got[i]?'Completed ★':'Completed'):i===S.mi?'In progress':'Not started'}</td></tr>`).join('')}</tbody></table></div>${S.mi===M.length?'<button class="go" id="sum">View summary & rationales</button> ':''}<button class="go alt" id="ok2">Close</button>`);
  $('#ok2').onclick=closeSheet;if($('#sum'))$('#sum').onclick=showEnd};
 $('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#opts'))closeSheet()};
 
