@@ -105,13 +105,8 @@ input{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border:2px solid 
         <button type="button" class="topic" data-t="pain" aria-pressed="false"><strong>Pain Management</strong>Assessment & relief</button>
         <button type="button" class="topic" data-t="mix" aria-pressed="false"><strong>Mixed</strong>All topics</button>
       </div>
-      <div class="lenrow" role="group" aria-label="Number of questions"><span>Questions:</span>
-        <button type="button" class="len" data-n="10" aria-pressed="true">10</button>
-        <button type="button" class="len" data-n="20" aria-pressed="false">20</button>
-        <button type="button" class="len" data-n="30" aria-pressed="false">30</button>
-      </div>
       <ul class="rules">
-        <li>20 seconds per question.</li>
+        <li>20 questions, 20 seconds each.</li>
         <li>Correct answer: up to 1000 points, more for faster answers.</li>
         <li>Streak bonus: +100 for each correct answer in a row (max +300).</li>
       </ul>
@@ -234,7 +229,7 @@ const BANK={
 };
 const NAMES={dnin:'DNIN 4113 Revision',hyper:'Hyperthermia',pain:'Pain Management'};
 const TIME=20;
-let N=10,topic='dnin',name='Student',qs=[],qi=0,score=0,streak=0,bestStreak=0,correct=0,log=[],t0=0,raf=0,locked=false,sound=true,ac=null;
+let N=20,topic='dnin',name='Student',qs=[],qi=0,score=0,streak=0,bestStreak=0,correct=0,log=[],t0=0,raf=0,locked=false,sound=true,ac=null;
 
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function best(){try{return +localStorage.getItem('quizBest')||0}catch(e){return 0}}
@@ -245,7 +240,6 @@ function show(id){['sStart','sGame','sEnd'].forEach(s=>$('#'+s).hidden=s!==id);s
 $('#bestChip').textContent='Best: '+best();
 
 document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{topic=b.dataset.t;document.querySelectorAll('.topic').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-document.querySelectorAll('.len').forEach(b=>b.onclick=()=>{N=+b.dataset.n;document.querySelectorAll('.len').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='Sound: '+(sound?'On':'Off');beep(600)};
 $('#startForm').onsubmit=e=>{e.preventDefault();name=($('#nameIn').value.trim()||'Student').slice(0,24);start()};
 $('#again').onclick=()=>show('sStart');

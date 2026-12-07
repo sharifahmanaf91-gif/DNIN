@@ -9,7 +9,7 @@ question with feedback and a rationale. Works on phones (touch joystick) and com
 | `index.html` | Menu page listing all simulations |
 | `hyperthermia.html` | Hyperthermia related to viral infection (Medical Ward 3, Mr Ali, 34) |
 | `pain.html` | Acute pain related to physical injury agent – surgical incision (Surgical Ward 2, Mrs Siti, 45, post-op day 1 open appendicectomy) |
-| `quiz.html` | Ward Quiz Challenge: 10/20/30 timed MCQs (DNIN 4113 Revision – 46 questions, Hyperthermia, Pain Management or Mixed) with points, streaks and rationales |
+| `quiz.html` | Ward Quiz Challenge: 20 timed MCQs (DNIN 4113 Revision – 46 questions, Hyperthermia, Pain Management or Mixed) with points, streaks and rationales |
 
 ## Hyperthermia – tasks
 | # | Task | Location | Type |
