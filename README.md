@@ -9,6 +9,7 @@ question with feedback and a rationale. Works on phones (touch joystick) and com
 | `index.html` | Menu page listing all simulations |
 | `hyperthermia.html` | Hyperthermia related to viral infection (Medical Ward 3, Mr Ali, 34) |
 | `pain.html` | Acute pain related to physical injury agent – surgical incision (Surgical Ward 2, Mrs Siti, 45, post-op day 1 open appendicectomy) |
+| `quiz.html` | Ward Quiz Challenge: 10 timed MCQs (Hyperthermia, Pain Management or Mixed) with points, streaks and rationales |
 
 ## Hyperthermia – tasks
 | # | Task | Location | Type |
@@ -38,6 +39,10 @@ question with feedback and a rationale. Works on phones (touch joystick) and com
 ## Sharing with students (free)
 **GitHub Pages:** repository **Settings → Pages → Source: Deploy from a branch → `main` / root → Save**.
 Link: `https://sharifahmanaf91-gif.github.io/DNIN/`
+
+## Editing the quiz questions
+Questions are in the `BANK` list at the top of the script in `quiz.html`. Each question is
+`{q:'question', o:['A','B','C','D'], a:INDEX_OF_CORRECT (0-3), e:'rationale'}`. Options are shuffled automatically.
 
 ## Editing the content
 All questions, options, rationales and vital sign values are in the `M` list inside each game file

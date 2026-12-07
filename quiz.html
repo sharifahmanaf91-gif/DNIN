@@ -1,0 +1,239 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ward Quiz Challenge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fast, bright MCQ quiz game for Diploma in Nursing students
+   IDEA a timed ward quiz: each question is a patient call, answer fast for more points
+   PICTURE the big question card with a draining timer bar and four colour answer tiles
+   COLOUR DNIN navy ground, gold for score and timer, four answer colours teal / coral / blue / purple
+   TYPE Baloo 2 for game headings + Nunito for text
+   LAYOUT one screen: top bar (question no., score, streak), timer, question card, 2x2 answers; phone: answers stack */
+:root{color-scheme:light;--navy:#13385e;--navy-d:#0b2440;--navy-l:#1d4e80;--gold:#ffb703;--gold-d:#c98a00;--ok:#1f9d82;--bad:#e63946;--ink:#10243a;--line:#c9d6e2;--a:#0f8b8d;--b:#e76f51;--c:#2b6cb0;--d:#7b4fb3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--navy);color:#fff;font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+.screen{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.col{width:100%;max-width:860px;display:flex;flex-direction:column;gap:14px;flex:1}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{background:var(--navy-d);border:2px solid #2a5584;border-radius:999px;padding:6px 14px;font:800 15px 'Baloo 2',Nunito,sans-serif;white-space:nowrap}
+.chip.gold{color:var(--gold)}
+.chip.streak{background:var(--gold);color:var(--navy-d);border-color:var(--gold-d)}
+.sp{flex:1}
+a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:8px 16px;font:800 15px Nunito,sans-serif;cursor:pointer;text-decoration:none;border:2px solid var(--navy-d);background:#fff;color:var(--navy);box-shadow:0 3px 0 var(--navy-d)}
+.btn.go{background:var(--gold);color:var(--navy-d);border-color:var(--gold-d);box-shadow:0 3px 0 #8a5d00;font:800 18px 'Baloo 2',Nunito,sans-serif;padding:10px 24px}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.timer{height:14px;background:var(--navy-d);border-radius:7px;overflow:hidden;border:2px solid #2a5584}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transition:background .3s}
+.timer i.low{background:var(--bad)}
+.qcard{background:#fff;color:var(--ink);border-radius:20px;border:3px solid var(--navy-d);box-shadow:0 6px 0 var(--navy-d);padding:clamp(18px,3vw,30px);min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.qtag{font-size:13px;font-weight:800;color:var(--navy-l)}
+.qtext{font:800 clamp(20px,3vw,27px)/1.25 'Baloo 2',Nunito,sans-serif;color:var(--navy)}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{display:flex;align-items:center;gap:12px;text-align:left;min-height:84px;border:0;border-radius:16px;padding:14px 16px;color:#fff;font:800 17px/1.3 Nunito,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s,opacity .2s}
+.ans:hover:not(:disabled){transform:translateY(-2px)}
+.ans:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.ans b{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:800 18px 'Baloo 2',Nunito,sans-serif}
+.ans:nth-child(1){background:var(--a)}.ans:nth-child(2){background:var(--b)}.ans:nth-child(3){background:var(--c)}.ans:nth-child(4){background:var(--d)}
+.ans.dim{opacity:.35}
+.ans.right{outline:5px solid #7ee2b8;opacity:1}
+.ans.wrong{outline:5px solid #ff8a93;opacity:1}
+.fb{border-radius:16px;padding:14px 18px;color:var(--ink);background:#fff;border:3px solid var(--line)}
+.fb.ok{border-color:var(--ok);background:#eefaf6}
+.fb.no{border-color:var(--bad);background:#fff0f1}
+.fb h3{margin:0 0 4px;font:800 22px 'Baloo 2',Nunito,sans-serif}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:4px 0}
+.fbrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.pts{font:800 22px 'Baloo 2',Nunito,sans-serif;color:var(--gold-d)}
+.hero{text-align:center;padding:18px 0 4px}
+.hero h1{font:800 clamp(36px,7vw,58px)/1 'Baloo 2',Nunito,sans-serif;margin:0 0 8px;color:#fff}
+.hero p{margin:0 auto;max-width:52ch;opacity:.92}
+.panel{background:#fff;color:var(--ink);border-radius:20px;border:3px solid var(--navy-d);box-shadow:0 6px 0 var(--navy-d);padding:18px 20px}
+.panel h2{font:800 22px 'Baloo 2',Nunito,sans-serif;color:var(--navy);margin:0 0 8px}
+label{display:block;font-weight:800;margin-bottom:4px;color:var(--navy)}
+input{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:12px}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.topic{border:3px solid var(--line);background:#f5f9fc;border-radius:14px;padding:12px;text-align:left;cursor:pointer;font:700 14px Nunito,sans-serif;color:var(--ink);min-height:44px}
+.topic strong{display:block;font:800 18px 'Baloo 2',Nunito,sans-serif;color:var(--navy)}
+.topic[aria-pressed=true]{border-color:var(--gold-d);background:#fff6df}
+.rules{margin:0;padding-left:20px;font-size:15px}
+.big{font:800 clamp(48px,9vw,72px)/1 'Baloo 2',Nunito,sans-serif;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.stat{background:var(--navy-d);border-radius:14px;padding:12px;text-align:center}
+.stat span{display:block;font-size:13px;opacity:.85}
+.stat b{font:800 26px 'Baloo 2',Nunito,sans-serif}
+.rev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rev li{border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.rev li.ok{border-left:8px solid var(--ok)}.rev li.no{border-left:8px solid var(--bad)}
+.rev .q{font-weight:800;color:var(--navy)}
+.rev .a{font-size:15px;margin-top:4px}
+.rev .e{font-size:14px;color:#4b6178;margin-top:4px}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font:800 44px 'Baloo 2',Nunito,sans-serif;color:var(--gold);text-shadow:0 3px 0 var(--navy-d);pointer-events:none;animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+@media(max-width:640px){.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:60px;font-size:16px}.topics{grid-template-columns:minmax(0,1fr)}.qcard{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}}
+</style>
+
+<section class="screen" id="sStart">
+  <div class="col">
+    <div class="top"><a class="btn" href="index.html">Menu</a><span class="sp"></span><span class="chip gold" id="bestChip">Best: 0</span></div>
+    <div class="hero">
+      <h1>Ward Quiz Challenge</h1>
+      <p>10 quick MCQs on nursing care. Answer fast for more points, keep your streak going, and read the rationale after every question.</p>
+    </div>
+    <form class="panel" id="startForm">
+      <label for="nameIn">Your name</label>
+      <input id="nameIn" maxlength="24" placeholder="e.g. Aisyah" autocomplete="off">
+      <div class="topics" role="group" aria-label="Choose a topic">
+        <button type="button" class="topic" data-t="hyper" aria-pressed="false"><strong>Hyperthermia</strong>Fever care & antipyretics</button>
+        <button type="button" class="topic" data-t="pain" aria-pressed="false"><strong>Pain Management</strong>Assessment & relief</button>
+        <button type="button" class="topic" data-t="mix" aria-pressed="true"><strong>Mixed</strong>Both topics</button>
+      </div>
+      <ul class="rules">
+        <li>20 seconds per question.</li>
+        <li>Correct answer: up to 1000 points, more for faster answers.</li>
+        <li>Streak bonus: +100 for each correct answer in a row (max +300).</li>
+      </ul>
+      <p style="margin:14px 0 0"><button class="btn go" type="submit">Start quiz</button> <button class="btn" type="button" id="snd">Sound: On</button></p>
+    </form>
+  </div>
+</section>
+
+<section class="screen" id="sGame" hidden>
+  <div class="col">
+    <div class="top">
+      <span class="chip" id="qNo">1/10</span>
+      <span class="chip streak" id="streak" hidden>Streak ×2</span>
+      <span class="sp"></span>
+      <span class="chip gold" id="score">0</span>
+    </div>
+    <div class="timer" aria-hidden="true"><i id="tbar"></i></div>
+    <div class="qcard"><div class="qtag" id="qTag">Hyperthermia</div><div class="qtext" id="qText"></div></div>
+    <div class="answers" id="answers"></div>
+    <div class="fb" id="fb" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="sEnd" hidden>
+  <div class="col">
+    <div class="top"><a class="btn" href="index.html">Menu</a><span class="sp"></span></div>
+    <div class="hero"><h1 id="endTitle">Well done!</h1><div class="big" id="endScore">0</div><p>points</p></div>
+    <div class="stats">
+      <div class="stat"><span>Correct</span><b id="stCorrect">0/10</b></div>
+      <div class="stat"><span>Accuracy</span><b id="stAcc">0%</b></div>
+      <div class="stat"><span>Best streak</span><b id="stStreak">0</b></div>
+      <div class="stat"><span>Best on this device</span><b id="stBest">0</b></div>
+    </div>
+    <div class="panel"><h2>Review your answers</h2><ul class="rev" id="review"></ul></div>
+    <p style="text-align:center;margin:0"><button class="btn go" id="again">Play again</button></p>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// Question bank. a = index of the correct option. e = rationale shown after answering.
+const BANK={
+ hyper:[
+  {q:'What is the normal adult body temperature range?',o:['36.5–37.5 °C','35.0–36.0 °C','37.6–38.5 °C','38.0–39.0 °C'],a:0,e:'Normal body temperature is about 36.5–37.5 °C. Above 37.5 °C is considered fever (pyrexia).'},
+  {q:'A febrile patient is shivering and says he feels cold. This indicates that:',o:['The fever is subsiding','The hypothalamic set point is rising (chill phase)','The patient is hypothermic','The patient is afebrile'],a:1,e:'Chills and rigors occur when the hypothalamic set point rises and the body produces and conserves heat.'},
+  {q:'Which NANDA-I nursing diagnosis describes a body temperature above the normal range?',o:['Fever','Infection','Hyperthermia','Pyrexia management'],a:2,e:'NANDA-I uses "Hyperthermia". "Fever" and "pyrexia" are medical terms, and "Infection" is a medical diagnosis.'},
+  {q:'Tepid sponging reduces body heat mainly by:',o:['Radiation only','Vasoconstriction','Shivering','Evaporation and conduction'],a:3,e:'Lukewarm water on the skin removes heat by evaporation and conduction without triggering shivering.'},
+  {q:'Why should ice-cold water NOT be used for sponging a febrile patient?',o:['It causes vasoconstriction and shivering, which increase heat production','It causes excessive sweating','It lowers the blood pressure','It causes dehydration'],a:0,e:'Cold water causes peripheral vasoconstriction and shivering, so the body produces more heat.'},
+  {q:'A fan removes heat from the patient\'s skin mainly by:',o:['Conduction','Convection','Radiation','Evaporation'],a:1,e:'Moving air carries heat away from the skin by convection. Do not direct the fan straight at the patient.'},
+  {q:'Light, loose clothing helps a febrile patient lose heat mainly by:',o:['Conduction only','Shivering','Radiation and evaporation','Vasoconstriction'],a:2,e:'Less covering allows heat to leave the body by radiation and lets sweat evaporate.'},
+  {q:'What is the maximum daily dose of paracetamol for a healthy adult?',o:['2 g','6 g','8 g','4 g'],a:3,e:'The usual adult maximum is 4 g in 24 hours. Higher doses risk hepatotoxicity.'},
+  {q:'Paracetamol reduces fever by:',o:['Inhibiting prostaglandin E₂ synthesis in the hypothalamus','Blocking histamine receptors','Killing the virus','Causing vasoconstriction'],a:0,e:'Lower prostaglandin E₂ brings the hypothalamic set point back down, so body temperature falls.'},
+  {q:'Fever increases fluid loss mainly through:',o:['Urine','Insensible loss from sweating and rapid breathing','Vomiting','Bleeding'],a:1,e:'Diaphoresis and tachypnoea increase insensible fluid loss, so encourage oral fluids unless contraindicated.'},
+  {q:'How much oral fluid should a febrile adult be encouraged to take (if not contraindicated)?',o:['About 500 mL/day','About 1 L/day','About 2–3 L/day','About 5–6 L/day'],a:2,e:'About 2–3 L/day replaces fluid lost through sweating and breathing. Check for heart or renal conditions first.'},
+  {q:'Which finding in a febrile patient must be reported to the doctor immediately?',o:['Temperature 37.4 °C after paracetamol','Patient asks for a drink','Patient is sleeping comfortably','Temperature 39 °C despite paracetamol, with BP 88/56 mmHg'],a:3,e:'Persistent fever with hypotension may indicate dehydration or sepsis and needs urgent medical review.'}
+ ],
+ pain:[
+  {q:'What is the most reliable indicator of a patient\'s pain?',o:['The patient\'s self-report','Facial expression','Vital signs','The nurse\'s judgement'],a:0,e:'Pain is subjective: pain is what the patient says it is. Non-verbal cues only support the self-report.'},
+  {q:'A patient rates her pain as 8 on a 0–10 numerical rating scale. This is:',o:['Mild pain','Severe pain','Moderate pain','No pain'],a:1,e:'On the NRS, 1–3 is mild, 4–6 is moderate and 7–10 is severe.'},
+  {q:'Which vital sign changes commonly accompany acute pain?',o:['Bradycardia and hypotension','Low respiratory rate','Tachycardia and raised blood pressure','No change at all'],a:2,e:'Acute pain triggers the sympathetic "fight or flight" response, raising pulse, BP and respiratory rate.'},
+  {q:'In the PQRST pain assessment, what does "S" stand for?',o:['Site','Swelling','Sensation','Severity'],a:3,e:'PQRST: Provoking factors, Quality, Region/Radiation, Severity, Timing.'},
+  {q:'In semi-Fowler\'s position, the head of the bed is raised to about:',o:['30–45°','0° (flat)','60–90°','Head lower than the feet'],a:0,e:'Semi-Fowler\'s is about 30–45°. Fowler\'s is 45–60° and high Fowler\'s is 60–90°.'},
+  {q:'Why are the knees slightly flexed in semi-Fowler\'s position after abdominal surgery?',o:['To prevent bleeding','To relax the abdominal muscles and reduce tension on the incision','To prevent pressure injury','To improve appetite'],a:1,e:'Flexing the knees relaxes the abdominal muscles, reducing tension on the incision and pain.'},
+  {q:'IV Paracetamol 1 g TDS is given:',o:['Every 4 hours','Every 6 hours','Every 8 hours (three times a day)','Every 12 hours'],a:2,e:'TDS (ter die sumendum) means three times a day, i.e. 8-hourly.'},
+  {q:'A student nurse may administer IV medication:',o:['Independently when the ward is busy','Whenever the patient requests it','Never, under any circumstances','Only under the direct supervision of a registered nurse'],a:3,e:'Students work within their scope of practice: IV medication is given only under direct supervision of a registered nurse.'},
+  {q:'Which is a non-pharmacological pain relief measure?',o:['Slow deep breathing','IV paracetamol','Tramadol','Ibuprofen'],a:0,e:'Relaxation, slow breathing, positioning and distraction are non-pharmacological measures that complement analgesics.'},
+  {q:'According to the gate control theory, relaxation and distraction:',o:['Have no effect on pain','Can reduce pain perception by "closing the gate" to pain impulses','Replace the need for all analgesics','Only work for chronic pain'],a:1,e:'Non-painful stimuli and relaxation can reduce the transmission and perception of pain impulses.'},
+  {q:'Which action is UNSAFE for a patient with a fresh abdominal incision?',o:['Pillow splinting when coughing','Semi-Fowler\'s position','Applying a hot water bottle directly over the incision','Slow deep breathing'],a:2,e:'Direct heat on a fresh wound can increase bleeding and swelling and risks burns.'},
+  {q:'After giving an analgesic, what should the nurse document?',o:['Only "pain settled"','Nothing until the end of the shift','The doctor\'s name only','Pain score before and after, the intervention, the time and the patient\'s response'],a:3,e:'Specific, timely documentation shows the care given and its effect, and ensures continuity of care.'}
+ ]
+};
+const NAMES={hyper:'Hyperthermia',pain:'Pain Management'};
+const N=10,TIME=20;
+let topic='mix',name='Student',qs=[],qi=0,score=0,streak=0,bestStreak=0,correct=0,log=[],t0=0,raf=0,locked=false,sound=true,ac=null;
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function best(){try{return +localStorage.getItem('quizBest')||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem('quizBest',v)}catch(e){}}
+function beep(f,d,ty,g){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.type=ty||'sine';o.frequency.value=f;v.gain.value=g||.07;o.connect(v);v.connect(ac.destination);o.start();v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+(d||.14));o.stop(ac.currentTime+(d||.14))}catch(e){}}
+const good=()=>{beep(660);setTimeout(()=>beep(880),110);setTimeout(()=>beep(1100),220)},bad=()=>beep(180,.3,'square',.035);
+function show(id){['sStart','sGame','sEnd'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
+$('#bestChip').textContent='Best: '+best();
+
+document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{topic=b.dataset.t;document.querySelectorAll('.topic').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='Sound: '+(sound?'On':'Off');beep(600)};
+$('#startForm').onsubmit=e=>{e.preventDefault();name=($('#nameIn').value.trim()||'Student').slice(0,24);start()};
+$('#again').onclick=()=>show('sStart');
+
+function start(){
+ const pool=topic==='mix'?[...BANK.hyper.map(q=>({...q,t:'hyper'})),...BANK.pain.map(q=>({...q,t:'pain'}))]:BANK[topic].map(q=>({...q,t:topic}));
+ qs=shuffle(pool).slice(0,N).map(q=>{const ord=shuffle([0,1,2,3]);return {...q,o:ord.map(i=>q.o[i]),a:ord.indexOf(q.a)}});
+ qi=0;score=0;streak=0;bestStreak=0;correct=0;log=[];$('#score').textContent='0';show('sGame');beep(520);ask()}
+
+function ask(){
+ const q=qs[qi];locked=false;$('#fb').hidden=true;
+ $('#qNo').textContent=`${qi+1}/${qs.length}`;$('#qTag').textContent=NAMES[q.t];$('#qText').textContent=q.q;
+ $('#streak').hidden=streak<2;$('#streak').textContent='Streak ×'+streak;
+ const box=$('#answers');box.innerHTML='';
+ q.o.forEach((txt,i)=>{const b=document.createElement('button');b.className='ans';b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent='ABCD'[i];b.querySelector('span').textContent=txt;b.onclick=()=>answer(i);box.appendChild(b)});
+ t0=performance.now();cancelAnimationFrame(raf);tick()}
+
+function tick(){const left=Math.max(0,TIME-(performance.now()-t0)/1000),bar=$('#tbar');bar.style.transform=`scaleX(${left/TIME})`;bar.classList.toggle('low',left<5);
+ if(left<=0&&!locked){answer(-1);return}if(!locked)raf=requestAnimationFrame(tick)}
+
+function answer(i){
+ if(locked)return;locked=true;cancelAnimationFrame(raf);
+ const q=qs[qi],left=Math.max(0,TIME-(performance.now()-t0)/1000),ok=i===q.a;let pts=0;
+ [...$('#answers').children].forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');else b.classList.add('dim')});
+ if(ok){streak++;bestStreak=Math.max(bestStreak,streak);correct++;pts=Math.round(500+500*left/TIME)+Math.min(300,100*(streak-1));score+=pts;good();popup('+'+pts)}else{streak=0;bad()}
+ $('#score').textContent=score;$('#streak').hidden=streak<2;$('#streak').textContent='Streak ×'+streak;
+ log.push({q:q.q,your:i<0?'No answer (time\'s up)':q.o[i],right:q.o[q.a],ok,e:q.e});
+ const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML='<h3></h3><p class="ca"></p><p class="ex"></p><div class="fbrow"><span class="pts"></span><span class="sp"></span><button class="btn go" id="next"></button></div>';
+ fb.querySelector('h3').textContent=ok?'Correct!':i<0?'Time\'s up!':'Not quite';
+ fb.querySelector('.ca').textContent=ok?'':'Correct answer: '+q.o[q.a];fb.querySelector('.ca').hidden=ok;
+ fb.querySelector('.ex').textContent='Rationale: '+q.e;
+ fb.querySelector('.pts').textContent=ok?`+${pts} points`+(streak>1?` (streak ×${streak})`:''):'+0 points';
+ const nx=fb.querySelector('#next');nx.textContent=qi+1<qs.length?'Next question':'See results';nx.onclick=next;
+ fb.hidden=false;fb.scrollIntoView({behavior:'smooth',block:'nearest'});nx.focus({preventScroll:true})}
+
+function next(){qi++;if(qi<qs.length)ask();else end()}
+
+function popup(t){const d=document.createElement('div');d.className='pop';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
+
+function end(){
+ document.querySelectorAll('.pop').forEach(d=>d.remove());
+ const b=Math.max(best(),score);setBest(b);$('#bestChip').textContent='Best: '+b;
+ const acc=Math.round(correct/qs.length*100);
+ $('#endTitle').textContent=(acc>=80?'Excellent, ':acc>=50?'Good effort, ':'Keep practising, ')+name+'!';
+ $('#endScore').textContent=score;$('#stCorrect').textContent=`${correct}/${qs.length}`;$('#stAcc').textContent=acc+'%';$('#stStreak').textContent=bestStreak;$('#stBest').textContent=b;
+ const ul=$('#review');ul.innerHTML='';
+ log.forEach((r,k)=>{const li=document.createElement('li');li.className=r.ok?'ok':'no';
+  li.innerHTML='<div class="q"></div><div class="a"></div><div class="e"></div>';
+  li.querySelector('.q').textContent=`${k+1}. ${r.q}`;
+  li.querySelector('.a').textContent=r.ok?'Your answer: '+r.your+' (correct)':'Your answer: '+r.your+' · Correct: '+r.right;
+  li.querySelector('.e').textContent=r.e;ul.appendChild(li)});
+ show('sEnd');if(acc>=80)good()}
+
+addEventListener('keydown',e=>{if($('#sGame').hidden)return;const k='abcd1234'.indexOf(e.key.toLowerCase());if(!locked&&k>=0){answer(k%4);e.preventDefault()}else if(locked&&(e.key==='Enter'||e.key===' ')&&document.activeElement.id!=='next'){next();e.preventDefault()}});
+}
+</script>
