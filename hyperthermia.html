@@ -216,7 +216,7 @@ const M=[
  {at:'ac',t:'Fan & air-conditioner',type:IND,
   q:'The room is warm and poorly ventilated. What is the best action?',
   o:[['Switch on the fan (not directed at the patient) and lower the air-conditioner temperature',1],['Direct the fan at full speed onto the patient\'s face',0,'Direct airflow can trigger shivering and makes the patient uncomfortable.'],['Switch off the fan and close the windows so the patient does not catch a chill',0,'A warm, closed room prevents heat loss.']],
-  r:'To promote heat loss. Moving cool air removes heat from the skin by convection. Avoid directing airflow straight at the patient, as it may cause shivering.',
+  r:'To promote heat loss. A fan removes heat from the skin by convection, and a cooler room increases heat loss by radiation. Avoid directing airflow straight at the patient, as it may cause shivering.',
   short:'Switch on the fan / lower the air-conditioner temperature',done(){S.fan=true;S.vit.T=38.9;toast('Fan switched on and air-conditioner lowered to 24 °C.')}},
  {at:'cupboard',then:'bed',item:'Cotton gown & sheets',t:'Light clothing',type:IND,
   q:'Mr Ali is wearing a thick shirt and his bed sheets are damp with sweat. Choose from the linen cupboard:',

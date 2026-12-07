@@ -57,7 +57,10 @@ a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;m
 .panel h2{font:800 22px 'Baloo 2',Nunito,sans-serif;color:var(--navy);margin:0 0 8px}
 label{display:block;font-weight:800;margin-bottom:4px;color:var(--navy)}
 input{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:12px}
-.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.lenrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-weight:800;color:var(--navy)}
+.len{min-width:56px;min-height:44px;border:3px solid var(--line);background:#f5f9fc;border-radius:12px;font:800 17px 'Baloo 2',Nunito,sans-serif;color:var(--navy);cursor:pointer}
+.len[aria-pressed=true]{border-color:var(--gold-d);background:#fff6df}
 .topic{border:3px solid var(--line);background:#f5f9fc;border-radius:14px;padding:12px;text-align:left;cursor:pointer;font:700 14px Nunito,sans-serif;color:var(--ink);min-height:44px}
 .topic strong{display:block;font:800 18px 'Baloo 2',Nunito,sans-serif;color:var(--navy)}
 .topic[aria-pressed=true]{border-color:var(--gold-d);background:#fff6df}
@@ -84,15 +87,21 @@ input{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border:2px solid 
     <div class="top"><a class="btn" href="index.html">Menu</a><span class="sp"></span><span class="chip gold" id="bestChip">Best: 0</span></div>
     <div class="hero">
       <h1>Ward Quiz Challenge</h1>
-      <p>10 quick MCQs on nursing care. Answer fast for more points, keep your streak going, and read the rationale after every question.</p>
+      <p>Timed MCQs on nursing care. Answer fast for more points, keep your streak going, and read the rationale after every question.</p>
     </div>
     <form class="panel" id="startForm">
       <label for="nameIn">Your name</label>
       <input id="nameIn" maxlength="24" placeholder="e.g. Aisyah" autocomplete="off">
       <div class="topics" role="group" aria-label="Choose a topic">
+        <button type="button" class="topic" data-t="dnin" aria-pressed="true"><strong>DNIN 4113 Revision</strong>Nursing process, vital signs, fever & pain</button>
         <button type="button" class="topic" data-t="hyper" aria-pressed="false"><strong>Hyperthermia</strong>Fever care & antipyretics</button>
         <button type="button" class="topic" data-t="pain" aria-pressed="false"><strong>Pain Management</strong>Assessment & relief</button>
-        <button type="button" class="topic" data-t="mix" aria-pressed="true"><strong>Mixed</strong>Both topics</button>
+        <button type="button" class="topic" data-t="mix" aria-pressed="false"><strong>Mixed</strong>All topics</button>
+      </div>
+      <div class="lenrow" role="group" aria-label="Number of questions"><span>Questions:</span>
+        <button type="button" class="len" data-n="10" aria-pressed="true">10</button>
+        <button type="button" class="len" data-n="20" aria-pressed="false">20</button>
+        <button type="button" class="len" data-n="30" aria-pressed="false">30</button>
       </div>
       <ul class="rules">
         <li>20 seconds per question.</li>
@@ -139,6 +148,54 @@ input{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border:2px solid 
 const $=s=>document.querySelector(s);
 // Question bank. a = index of the correct option. e = rationale shown after answering.
 const BANK={
+ dnin:[
+  {q:'A patient says, "I feel weak whenever I walk." What type of data is this?',o:['Objective data','Subjective data','Secondary data','Non-verbal data'],a:1,e:'Subjective data are what the patient says or feels. Objective data are what the nurse observes or measures.'},
+  {q:'Where is the apical pulse (point of maximal impulse) found in an adult?',o:['4th intercostal space, mid-axillary line','2nd intercostal space, mid-axillary line','5th intercostal space, left midclavicular line','3rd intercostal space, left midclavicular line'],a:2,e:'The apex of the heart lies at the 5th intercostal space on the left midclavicular line.'},
+  {q:'Who developed the nursing theory of 14 basic human needs in 1966?',o:['Dorothea Orem','Florence Nightingale','Nancy Roper','Virginia Henderson'],a:3,e:'Virginia Henderson described 14 fundamental needs that guide nurses in helping patients with activities of daily living. Orem is known for the self-care deficit theory.'},
+  {q:'A pulse of 52 beats per minute is documented as:',o:['Bradycardia','Tachycardia','Hypotension','Hypertension'],a:0,e:'An adult pulse below 60/min is bradycardia; above 100/min is tachycardia. Hypotension and hypertension describe blood pressure.'},
+  {q:'Lowering the air-conditioner temperature for a febrile patient promotes heat loss mainly by:',o:['Conduction','Radiation','Evaporation','Shivering'],a:1,e:'The body radiates heat to cooler surroundings, so a cooler room increases heat loss by radiation. A fan adds heat loss by convection.'},
+  {q:'Which pain scale suits a 5-year-old child?',o:['Numeric Rating Scale','Adult Non-Verbal Pain Scale','Wong-Baker FACES Scale','Richmond Agitation-Sedation Scale'],a:2,e:'Young children can point to a face that matches their pain. Numbers are difficult for them, and RASS measures sedation, not pain.'},
+  {q:'Turning a paralysed patient every 2 hours to prevent pressure injury is part of which nursing process step?',o:['Assessment','Diagnosis','Evaluation','Implementation'],a:3,e:'Carrying out planned nursing actions is implementation.'},
+  {q:'According to Maslow, which needs must be met first?',o:['Physiological','Safety','Love and belonging','Self-esteem'],a:0,e:'Physiological needs such as oxygen, fluids, food and elimination come first. Higher needs are met after these.'},
+  {q:'The radial pulse is irregular. What should the nurse do next?',o:['Count the radial pulse for 30 seconds and multiply by 2','Count the apical pulse for 1 full minute','Check the brachial pulse with a stethoscope','Document it as the patient\'s normal rhythm'],a:1,e:'An irregular radial pulse may miss beats. Counting the apical pulse for a full minute gives an accurate rate and rhythm.'},
+  {q:'How long should an irregular pulse be counted?',o:['15 seconds × 4','30 seconds × 2','1 full minute','10 seconds × 6'],a:2,e:'Irregular rhythms must be counted for 60 seconds; shorter counts give an inaccurate rate.'},
+  {q:'A patient\'s pulse is 116/min and irregular. Which terms describe this?',o:['Bradycardia with dysrhythmia','Tachycardia with regular rhythm','Bradycardia with regular rhythm','Tachycardia with dysrhythmia'],a:3,e:'A rate above 100/min is tachycardia, and an irregular rhythm is a dysrhythmia.'},
+  {q:'Which vital signs must be reported to the doctor immediately?',o:['BP 74/46 mmHg, P 42/min, RR 9/min','BP 112/70 mmHg, P 70/min, RR 18/min','BP 124/80 mmHg, P 76/min, RR 16/min','BP 128/66 mmHg, P 82/min, RR 14/min'],a:0,e:'Hypotension, bradycardia and bradypnoea together suggest a life-threatening problem. The other readings are within normal limits.'},
+  {q:'Which is the most accurate site for routine blood pressure monitoring in an adult?',o:['Wrist','Upper arm','Thigh','Calf'],a:1,e:'The upper arm (brachial artery) at heart level is the standard and most accurate routine site.'},
+  {q:'A patient has just drunk hot coffee. How long should the nurse wait before taking an oral temperature?',o:['2 minutes','5 minutes','10 minutes','30 minutes'],a:3,e:'Hot drinks raise the mouth temperature. Waiting about 30 minutes gives an accurate oral reading.'},
+  {q:'Which step most helps ensure an accurate temperature reading?',o:['Checking that the thermometer works properly','Washing hands before the procedure','Placing the patient in a comfortable position','Explaining the procedure'],a:0,e:'A faulty thermometer gives a wrong reading. Hand hygiene and explanation are important, but for infection control and consent, not accuracy.'},
+  {q:'When counting respiration as a vital sign, one breath is:',o:['One gas exchange in the alveoli','One inspiration plus one expiration','One heartbeat','One movement of the diaphragm only'],a:1,e:'A respiratory count includes one full cycle of inspiration and expiration.'},
+  {q:'A continuous whistling sound on expiration through narrowed airways is called:',o:['Stridor','Stertor','Wheeze','Rhonchi'],a:2,e:'Wheeze is a high-pitched musical sound from narrowed airways, often on expiration. Stridor is a harsh inspiratory sound from upper airway obstruction.'},
+  {q:'Who is the primary and most reliable source of data about a patient\'s health?',o:['Family members','The doctor','Medical records','The patient'],a:3,e:'The patient is the primary source. Family, records and the health team are secondary sources.'},
+  {q:'What is the main purpose of the admission assessment?',o:['To collect baseline data about the patient','To check only the skin condition','To build rapport only','To decide the medical diagnosis'],a:0,e:'The admission assessment collects baseline data to identify problems and plan care.'},
+  {q:'Checking a patient\'s vital signs on arrival at the ward is called:',o:['Problem-focused assessment','Initial assessment','Emergency assessment','Time-lapsed reassessment'],a:1,e:'The initial (admission) assessment is the first comprehensive assessment when the patient is admitted.'},
+  {q:'Identifying the patient\'s problems from assessment data is which nursing process step?',o:['Planning','Evaluation','Diagnosis','Implementation'],a:2,e:'Analysing data to identify actual and potential health problems is the nursing diagnosis step.'},
+  {q:'"The patient will walk independently by discharge." This is a:',o:['Short-term goal','Cognitive goal','Affective goal','Long-term goal'],a:3,e:'A goal achieved over a longer period, such as by discharge, is a long-term goal.'},
+  {q:'"Any hospitalised patient may acquire an infection." Which type of nursing diagnosis fits?',o:['Risk diagnosis','Actual diagnosis','Wellness diagnosis','Health promotion diagnosis'],a:0,e:'There is no infection yet, only the possibility, so it is a risk diagnosis: Risk for infection.'},
+  {q:'Which action best shows that the nursing process is dynamic?',o:['Reading the patient\'s medical history','Changing care priorities when the patient\'s condition changes','Agreeing on goals with the patient','Explaining each medication'],a:1,e:'The nursing process is dynamic because the nurse continually reassesses and changes priorities as the patient\'s condition changes.'},
+  {q:'Nursing assessment is best defined as:',o:['Carrying out nursing interventions','Judging whether goals were met','Collecting, synthesising and analysing patient data','Writing the nursing diagnosis only'],a:2,e:'Assessment involves collecting data and then synthesising and analysing it to judge the patient\'s health status.'},
+  {q:'Listening to body sounds with a stethoscope is called:',o:['Palpation','Inspection','Percussion','Auscultation'],a:3,e:'Auscultation is listening to sounds within the body, such as heart, lung and bowel sounds.'},
+  {q:'Using the hands to feel texture, temperature and masses is called:',o:['Palpation','Auscultation','Inspection','Percussion'],a:0,e:'Palpation uses the sense of touch. Inspection uses sight, and percussion uses tapping to produce sounds.'},
+  {q:'What is one purpose of a physical examination?',o:['To provide warmth','To obtain baseline data','To protect self-esteem','To finish the procedure quickly'],a:1,e:'Physical examination gives baseline data for comparing later findings and identifying problems.'},
+  {q:'What should the nurse do first when a new patient arrives in the ward?',o:['Order the patient\'s meal','Take blood samples','Orientate the patient to the room and surroundings','Collect the patient\'s valuables'],a:2,e:'Orientation reduces anxiety and promotes safety, for example knowing where the call bell and toilet are.'},
+  {q:'A patient rates his pain as 7/10. How should it be documented?',o:['Mild pain','Moderate pain','Acute pain','Severe pain'],a:3,e:'On a 0–10 scale: 1–3 mild, 4–6 moderate, 7–10 severe.'},
+  {q:'A patient rates his pain as 3/10. How should it be documented?',o:['Mild pain','Moderate pain','Severe pain','No pain'],a:0,e:'A score of 1–3 is mild pain.'},
+  {q:'A post-operative patient reports abdominal pain of 7/10. What is the immediate nursing action?',o:['Apply a cool compress to the wound','Assist the staff nurse to give the prescribed analgesic','Start IV fluids','Ask the patient to deep breathe only'],a:1,e:'Severe pain needs prompt prescribed analgesia. Deep breathing helps, but does not replace analgesics for severe pain.'},
+  {q:'Why does a febrile patient shiver?',o:['To lose heat','To sweat','To produce heat','To lower the set point'],a:2,e:'Shivering produces heat as the body tries to reach the raised hypothalamic set point.'},
+  {q:'Which is a principle of tepid sponging?',o:['Use cold water only','Rub each area until dry','Continue for up to 45 minutes','Avoid unnecessary exposure to prevent chills'],a:3,e:'Keep the patient covered except for the area being sponged. Use tap water, pat gently and leave the skin damp, and limit sponging to 30 minutes.'},
+  {q:'Which is NOT a principle of tepid sponging?',o:['Rub each area firmly and dry it','Use tap water','Avoid unnecessary exposure','Limit the procedure to 30 minutes'],a:0,e:'Rubbing produces heat by friction. Sponge gently and leave the skin damp so heat is lost by evaporation.'},
+  {q:'What is the maximum duration of tepid sponging?',o:['10 minutes','30 minutes','45 minutes','60 minutes'],a:1,e:'Tepid sponging should not exceed 30 minutes. Recheck the temperature 30 minutes after the procedure.'},
+  {q:'A patient shivers during tepid sponging. What should the nurse do?',o:['Change to hot water','Change the water more often','Stop sponging and cover the patient with a blanket','Lower the air-conditioner temperature'],a:2,e:'Shivering produces heat, so stop the procedure and keep the patient warm until shivering stops.'},
+  {q:'What is the maximum duration of a cold compress?',o:['5 minutes','40 minutes','60 minutes','20 minutes'],a:3,e:'Cold therapy is limited to about 20 minutes to prevent tissue damage from prolonged vasoconstriction.'},
+  {q:'Which is a physiological effect of heat therapy?',o:['Increased capillary permeability','Vasoconstriction','Slower bacterial growth','Local anaesthetic effect'],a:0,e:'Heat causes vasodilation and increases capillary permeability. Vasoconstriction and local numbness are effects of cold.'},
+  {q:'A temperature of 38.9 °C is classified as:',o:['Low-grade fever','Moderate fever','High-grade fever','Hyperpyrexia'],a:1,e:'Low-grade 37.3–38.2 °C, moderate 38.3–39.4 °C, high-grade 39.5–40.4 °C, hyperpyrexia above 40.5 °C.'},
+  {q:'Which is NOT a reason for weighing a patient?',o:['To assess nutritional status','To calculate medication doses','It is only needed for obese or underweight patients','To detect changes in condition'],a:2,e:'Weight is a routine measurement for all patients, not only those who are obese or underweight.'},
+  {q:'Which nurse leader is known as "The Lady with the Lamp"?',o:['Virginia Henderson','Rufaida Al-Aslamia','Dorothea Orem','Florence Nightingale'],a:3,e:'Florence Nightingale made night rounds with a lamp during the Crimean War and improved sanitation and care standards.'},
+  {q:'What are the four major concepts of nursing theory?',o:['Person, environment, health, nursing','Patient, doctor, hospital, disease','Assessment, diagnosis, planning, evaluation','Body, mind, spirit, family'],a:0,e:'The nursing metaparadigm is person, environment, health and nursing.'},
+  {q:'Which activity is an example of illness prevention?',o:['A health talk on balanced diet','Giving immunisation','An exercise programme','A stress management class'],a:1,e:'Immunisation protects against specific diseases (illness prevention). The other activities promote general health and wellness.'},
+  {q:'A nurse teaches a patient about a healthy lifestyle before discharge. Which role is this?',o:['Advocate','Caregiver','Teacher (educator)','Counsellor'],a:2,e:'Giving health education to help the patient make healthy choices is the teacher or educator role.'},
+  {q:'Encouraging activities that bring achievement and recognition meets which Maslow need?',o:['Self-actualisation','Safety and security','Love and belonging','Self-esteem'],a:3,e:'Achievement, recognition and respect from others meet self-esteem needs.'}
+ ],
  hyper:[
   {q:'What is the normal adult body temperature range?',o:['36.5–37.5 °C','35.0–36.0 °C','37.6–38.5 °C','38.0–39.0 °C'],a:0,e:'Normal body temperature is about 36.5–37.5 °C. Above 37.5 °C is considered fever (pyrexia).'},
   {q:'A febrile patient is shivering and says he feels cold. This indicates that:',o:['The fever is subsiding','The hypothalamic set point is rising (chill phase)','The patient is hypothermic','The patient is afebrile'],a:1,e:'Chills and rigors occur when the hypothalamic set point rises and the body produces and conserves heat.'},
@@ -168,9 +225,9 @@ const BANK={
   {q:'After giving an analgesic, what should the nurse document?',o:['Only "pain settled"','Nothing until the end of the shift','The doctor\'s name only','Pain score before and after, the intervention, the time and the patient\'s response'],a:3,e:'Specific, timely documentation shows the care given and its effect, and ensures continuity of care.'}
  ]
 };
-const NAMES={hyper:'Hyperthermia',pain:'Pain Management'};
-const N=10,TIME=20;
-let topic='mix',name='Student',qs=[],qi=0,score=0,streak=0,bestStreak=0,correct=0,log=[],t0=0,raf=0,locked=false,sound=true,ac=null;
+const NAMES={dnin:'DNIN 4113 Revision',hyper:'Hyperthermia',pain:'Pain Management'};
+const TIME=20;
+let N=10,topic='dnin',name='Student',qs=[],qi=0,score=0,streak=0,bestStreak=0,correct=0,log=[],t0=0,raf=0,locked=false,sound=true,ac=null;
 
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function best(){try{return +localStorage.getItem('quizBest')||0}catch(e){return 0}}
@@ -181,12 +238,13 @@ function show(id){['sStart','sGame','sEnd'].forEach(s=>$('#'+s).hidden=s!==id);s
 $('#bestChip').textContent='Best: '+best();
 
 document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{topic=b.dataset.t;document.querySelectorAll('.topic').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('.len').forEach(b=>b.onclick=()=>{N=+b.dataset.n;document.querySelectorAll('.len').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='Sound: '+(sound?'On':'Off');beep(600)};
 $('#startForm').onsubmit=e=>{e.preventDefault();name=($('#nameIn').value.trim()||'Student').slice(0,24);start()};
 $('#again').onclick=()=>show('sStart');
 
 function start(){
- const pool=topic==='mix'?[...BANK.hyper.map(q=>({...q,t:'hyper'})),...BANK.pain.map(q=>({...q,t:'pain'}))]:BANK[topic].map(q=>({...q,t:topic}));
+ const pool=topic==='mix'?Object.keys(BANK).flatMap(k=>BANK[k].map(q=>({...q,t:k}))):BANK[topic].map(q=>({...q,t:topic}));
  qs=shuffle(pool).slice(0,N).map(q=>{const ord=shuffle([0,1,2,3]);return {...q,o:ord.map(i=>q.o[i]),a:ord.indexOf(q.a)}});
  qi=0;score=0;streak=0;bestStreak=0;correct=0;log=[];$('#score').textContent='0';show('sGame');beep(520);ask()}
 
