@@ -39,9 +39,16 @@ a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;m
 .ans:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
 .ans b{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:800 18px 'Baloo 2',Nunito,sans-serif}
 .ans:nth-child(1){background:var(--a)}.ans:nth-child(2){background:var(--b)}.ans:nth-child(3){background:var(--c)}.ans:nth-child(4){background:var(--d)}
-.ans.dim{opacity:.35}
-.ans.right{outline:5px solid #7ee2b8;opacity:1}
-.ans.wrong{outline:5px solid #ff8a93;opacity:1}
+.ans.dim{opacity:.3;filter:grayscale(.7)}
+.ans.right{background:var(--ok)!important;outline:5px solid #7ee2b8;opacity:1}
+.ans.wrong{background:var(--bad)!important;outline:5px solid #ff8a93;opacity:1}
+.ans .tag{margin-left:auto;flex:none;background:#fff;border-radius:999px;padding:3px 10px;font:800 13px Nunito,sans-serif;white-space:nowrap}
+.ans.right .tag{color:var(--ok)}.ans.wrong .tag{color:var(--bad)}
+.fb h3 .ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;margin-right:8px;font-size:20px;vertical-align:-4px}
+.fb.ok .ic{background:var(--ok)}.fb.no .ic{background:var(--bad)}
+.fb .ex b{color:var(--navy)}
+.fb{animation:fbin .25s ease-out}@keyframes fbin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fb{animation:none}}
 .fb{border-radius:16px;padding:14px 18px;color:var(--ink);background:#fff;border:3px solid var(--line)}
 .fb.ok{border-color:var(--ok);background:#eefaf6}
 .fb.no{border-color:var(--bad);background:#fff0f1}
@@ -249,7 +256,7 @@ function start(){
  qi=0;score=0;streak=0;bestStreak=0;correct=0;log=[];$('#score').textContent='0';show('sGame');beep(520);ask()}
 
 function ask(){
- const q=qs[qi];locked=false;$('#fb').hidden=true;
+ const q=qs[qi];locked=false;$('#fb').hidden=true;document.querySelectorAll('.pop').forEach(d=>d.remove());
  $('#qNo').textContent=`${qi+1}/${qs.length}`;$('#qTag').textContent=NAMES[q.t];$('#qText').textContent=q.q;
  $('#streak').hidden=streak<2;$('#streak').textContent='Streak ×'+streak;
  const box=$('#answers');box.innerHTML='';
@@ -262,14 +269,14 @@ function tick(){const left=Math.max(0,TIME-(performance.now()-t0)/1000),bar=$('#
 function answer(i){
  if(locked)return;locked=true;cancelAnimationFrame(raf);
  const q=qs[qi],left=Math.max(0,TIME-(performance.now()-t0)/1000),ok=i===q.a;let pts=0;
- [...$('#answers').children].forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');else b.classList.add('dim')});
+ [...$('#answers').children].forEach((b,k)=>{b.disabled=true;const tg=document.createElement('span');tg.className='tag';if(k===q.a){b.classList.add('right');b.querySelector('b').textContent='✓';tg.textContent=k===i?'Your answer ✓':'Correct answer';b.appendChild(tg)}else if(k===i){b.classList.add('wrong');b.querySelector('b').textContent='✗';tg.textContent='Your answer ✗';b.appendChild(tg)}else b.classList.add('dim')});
  if(ok){streak++;bestStreak=Math.max(bestStreak,streak);correct++;pts=Math.round(500+500*left/TIME)+Math.min(300,100*(streak-1));score+=pts;good();popup('+'+pts)}else{streak=0;bad()}
  $('#score').textContent=score;$('#streak').hidden=streak<2;$('#streak').textContent='Streak ×'+streak;
  log.push({q:q.q,your:i<0?'No answer (time\'s up)':q.o[i],right:q.o[q.a],ok,e:q.e});
  const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML='<h3></h3><p class="ca"></p><p class="ex"></p><div class="fbrow"><span class="pts"></span><span class="sp"></span><button class="btn go" id="next"></button></div>';
- fb.querySelector('h3').textContent=ok?'Correct!':i<0?'Time\'s up!':'Not quite';
- fb.querySelector('.ca').textContent=ok?'':'Correct answer: '+q.o[q.a];fb.querySelector('.ca').hidden=ok;
- fb.querySelector('.ex').textContent='Rationale: '+q.e;
+ const h3=fb.querySelector('h3');h3.innerHTML='<span class="ic" aria-hidden="true"></span><span></span>';h3.firstChild.textContent=ok?'✓':'✗';h3.lastChild.textContent=ok?'Correct!':i<0?'Time\'s up! Wrong':'Wrong answer';
+ fb.querySelector('.ca').textContent=ok?'':(i<0?'':'Your answer: '+q.o[i]+' · ')+'Correct answer: '+q.o[q.a];fb.querySelector('.ca').hidden=ok;
+ const ex=fb.querySelector('.ex');ex.innerHTML='<b>Explanation: </b><span></span>';ex.lastChild.textContent=q.e;
  fb.querySelector('.pts').textContent=ok?`+${pts} points`+(streak>1?` (streak ×${streak})`:''):'+0 points';
  const nx=fb.querySelector('#next');nx.textContent=qi+1<qs.length?'Next question':'See results';nx.onclick=next;
  fb.hidden=false;fb.scrollIntoView({behavior:'smooth',block:'nearest'});nx.focus({preventScroll:true})}
